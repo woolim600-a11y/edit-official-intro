@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDIT 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서 (2026–2027)</title>
+<style>
+  :root{
+    --navy:#0F172A; --gold:#B8912E; --ink:#111827; --body:#374151; --muted:#6B7280;
+    --hair:#E5E7EB; --card:#F8FAFC; --warm:#F7F7F5; --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#EEF0F3;color:var(--body);
+    font-family:"Pretendard","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+    font-size:10pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .page{width:210mm;min-height:297mm;margin:0 auto 14px;background:var(--white);
+    padding:16mm 19mm 14mm;position:relative;overflow:hidden;}
+  .rule{height:1px;background:var(--hair);border:0;margin:0;}
+  .hdr{display:flex;justify-content:space-between;font-size:7.5pt;letter-spacing:.12em;
+    font-weight:700;color:var(--gold);margin-bottom:6px;}
+  .hdr span:last-child{color:var(--muted);font-weight:500;letter-spacing:.08em;}
+  h1{font-size:22pt;color:var(--navy);margin:16px 0 4px;letter-spacing:-.01em;}
+  h1:after{content:"";display:block;width:34px;height:2px;background:var(--gold);margin-top:10px;}
+  h2{font-size:13.5pt;color:var(--navy);margin:0 0 10px;}
+  .label{font-size:7.3pt;font-weight:700;letter-spacing:.14em;color:var(--gold);
+    text-transform:uppercase;margin:18px 0 8px;}
+  p{margin:0 0 8px;}
+  .muted{color:var(--muted);}
+  .small{font-size:8.6pt;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .card{border:1px solid var(--hair);border-radius:8px;background:var(--white);padding:16px;}
+  .card.soft{background:var(--card);}
+  .warm{background:var(--warm);border-radius:6px;padding:18px 20px;border-left:3px solid var(--gold);}
+  .warm.navybar{border-left-color:var(--navy);}
+  .num{font-family:"Playfair Display",Georgia,serif;color:var(--gold);font-size:16pt;line-height:1;}
+  .title{font-weight:700;color:var(--navy);font-size:11.5pt;}
+  .ftr{margin-top:22px;padding-top:7px;border-top:1px solid var(--hair);
+    display:flex;justify-content:space-between;font-size:7.3pt;color:var(--muted);}
+  /* cover */
+  .cover .top{display:flex;justify-content:space-between;font-size:7.5pt;letter-spacing:.14em;
+    font-weight:700;color:var(--navy);padding-bottom:10px;border-bottom:1px solid var(--hair);}
+  .wordmark{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:120pt;
+    color:var(--navy);letter-spacing:2px;line-height:1;margin:38mm 0 0 -2px;}
+  .goldline{width:70px;height:2.4px;background:var(--gold);margin:14px 0 22px;}
+  .slogan{font-family:"Noto Serif KR","Noto Serif CJK KR",Georgia,serif;font-size:27pt;color:var(--navy);
+    line-height:1.5;margin:0;}
+  .en{font-family:"Playfair Display",Georgia,serif;color:var(--muted);font-size:12.5pt;margin-top:10px;}
+  .sub{font-size:8.6pt;letter-spacing:.13em;color:#475569;font-weight:500;margin-top:12px;}
+  .docblock{margin-top:32mm;padding-top:18px;border-top:1px solid var(--hair);}
+  .docblock .dt{font-size:18pt;font-weight:700;color:var(--navy);margin:6px 0 8px;}
+  table{width:100%;border-collapse:collapse;font-size:9pt;}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--hair);vertical-align:top;}
+  thead th{background:var(--navy);color:var(--white);border-bottom:0;font-weight:700;}
+  thead th:last-child{color:#EFE4C6;}
+  tbody tr:nth-child(odd) td{background:var(--card);}
+  tbody td:first-child{font-weight:700;color:var(--navy);}
+  .toc{list-style:none;margin:0;padding:0;}
+  .toc li{display:flex;justify-content:space-between;border-bottom:1px solid var(--hair);
+    padding:8px 0;font-size:9.2pt;color:var(--ink);}
+  .toc b{font-family:"Playfair Display",Georgia,serif;color:var(--gold);font-weight:400;margin-right:10px;}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;position:relative;padding-top:8px;}
+  .timeline .dot{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin:6px auto 10px;
+    font-family:"Playfair Display",Georgia,serif;font-size:12pt;}
+  .timeline .ph{font-size:7.4pt;font-weight:700;letter-spacing:.12em;color:var(--gold);}
+  .org .box{border:1px solid var(--hair);border-radius:6px;text-align:center;padding:10px 8px;background:var(--card);font-weight:700;color:var(--navy);font-size:10pt;}
+  .org .box small{display:block;font-weight:400;color:var(--muted);font-size:7.6pt;margin-top:2px;}
+  .org .top{background:var(--navy);color:#fff;max-width:210px;margin:0 auto;border:0;}
+  .org .top small{color:#EFE4C6;}
+  .org .two{max-width:210px;margin:10px auto;background:var(--white);border:1px solid var(--navy);}
+  .org .conn{width:1px;height:14px;background:var(--navy);margin:0 auto;}
+  .org .bus{height:14px;border-left:1px solid var(--navy);border-right:1px solid var(--navy);border-top:1px solid var(--navy);margin:0 12% 0;}
+  .pill{border:1px solid var(--hair);background:var(--warm);border-radius:6px;padding:10px 6px;text-align:center;font-weight:700;color:var(--navy);font-size:8.4pt;}
+  .pill small{display:block;color:var(--muted);font-weight:400;font-size:7pt;}
+  .faqq{font-weight:700;color:var(--navy);font-size:10.2pt;margin:0 0 3px;}
+  .qbadge{display:inline-block;width:20px;height:20px;border-radius:4px;background:var(--navy);color:#fff;
+    text-align:center;line-height:20px;font-family:"Playfair Display",Georgia,serif;font-size:11pt;margin-right:8px;}
+  .field{display:flex;justify-content:space-between;border-bottom:1px dotted #CBD5E1;padding:7px 0;font-size:9.2pt;}
+  .field b{color:var(--navy);}
+  .notice{border:1px solid var(--hair);border-radius:6px;text-align:center;padding:14px;color:var(--navy);font-weight:500;}
+  .step{border:1px solid var(--hair);border-radius:8px;padding:14px;background:var(--white);}
+  .step .num{font-size:20pt;}
+  .check li{margin-bottom:7px;list-style:none;position:relative;padding-left:14px;font-size:9pt;}
+  .check li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .check{margin:0;padding:0;}
+  .principle{border:1px solid var(--hair);border-left:3px solid var(--gold);border-radius:8px;padding:12px 16px;margin-bottom:8px;}
+  @page{size:A4;margin:0;}
+  @media print{body{background:#fff;} .page{margin:0;page-break-after:always;box-shadow:none;}}
+</style>
+</head>
+<body>
+
+<!-- P.1 COVER -->
+<section class="page cover">
+  <div class="top"><span>EDIT — OFFICIAL INTRODUCTION</span><span style="color:#6B7280;font-weight:500">2026 – 2027</span></div>
+  <div class="wordmark">EDIT</div>
+  <div class="goldline"></div>
+  <p class="slogan">당신의 취향을<br>수정해드릴 편집자들의 모임</p>
+  <div class="en">The editors who will refine your taste.</div>
+  <div class="sub">CREATOR &amp; ENTERTAINMENT ORGANIZATION · 2026–2027</div>
+  <div class="docblock">
+    <div class="label">DOCUMENT</div>
+    <div class="dt">공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</div>
+    <div class="muted" style="font-family:'Playfair Display',Georgia,serif">Brand Identity · Business Plan · Join Proposal</div>
+  </div>
+  <div class="ftr"><span>총괄: 극야 | 대외 배포용 공식 안내서</span><span>01 / 08</span></div>
+</section>
+
+<!-- P.2 CONTENTS & EXECUTIVE SUMMARY -->
+<section class="page">
+  <div class="hdr"><span>CONTENTS &amp; EXECUTIVE SUMMARY</span><span>EDIT — OFFICIAL PROPOSAL 2026</span></div>
+  <hr class="rule">
+  <h1>목차 &amp; 핵심 요약</h1>
+  <div class="grid2" style="margin-top:8px">
+    <div>
+      <div class="label">CONTENTS</div>
+      <ul class="toc">
+        <li><span><b>01</b>EDIT 브랜드 소개</span><span class="muted">P.03</span></li>
+        <li><span><b>02</b>사업계획서 ① 성장 전략 &amp; 로드맵</span><span class="muted">P.04</span></li>
+        <li><span><b>02</b>사업계획서 ② 조직 체계 &amp; 수익 모델</span><span class="muted">P.05</span></li>
+        <li><span><b>03</b>가입 제안서 ① 왜 EDIT인가</span><span class="muted">P.06</span></li>
+        <li><span><b>03</b>가입 제안서 ② 합류 프로세스 &amp; 조건</span><span class="muted">P.07</span></li>
+        <li><span><b>04</b>자주 묻는 질문 &amp; 공식 문의</span><span class="muted">P.08</span></li>
+      </ul>
+    </div>
+    <div class="warm">
+      <div class="label" style="margin-top:0">EDIT를 한 문장으로</div>
+      <p style="font-family:'Noto Serif KR','Noto Serif CJK KR',serif;font-size:13pt;color:#0F172A;line-height:1.75">
+        다양한 취향과 개성을 가진 창작자들이 모여 하나의 콘텐츠를 만들어가는 독립 크리에이터·엔터테인먼트 조직.</p>
+      <p class="muted small" style="margin:14px 0 0">— EDIT 공식 소개서</p>
+    </div>
+  </div>
+  <div class="label">EXECUTIVE SUMMARY</div>
+  <h2>EDIT 핵심 요약 — 네 가지 키워드</h2>
+  <div class="grid2">
+    <div class="card soft"><span class="num">01</span> <span class="title" style="margin-left:14px">정체성</span>
+      <p class="small" style="margin-top:10px">단순한 방송팀·팬클럽이 아닌 독립 크리에이터·엔터테인먼트 조직입니다.</p></div>
+    <div class="card soft"><span class="num">02</span> <span class="title" style="margin-left:14px">슬로건</span>
+      <p class="small" style="margin-top:10px">“당신의 취향을 수정해드릴 편집자들의 모임” — 개성을 편집해 하나의 콘텐츠로.</p></div>
+    <div class="card soft"><span class="num">03</span> <span class="title" style="margin-left:14px">확장 방향</span>
+      <p class="small" style="margin-top:10px">오디오·라이브 방송에서 출발해 YouTube·숏폼·멀티 플랫폼으로 확장합니다.</p></div>
+    <div class="card soft"><span class="num">04</span> <span class="title" style="margin-left:14px">협업 가치</span>
+      <p class="small" style="margin-top:10px">개인의 개성과 자율성을 존중하며, 기능별로 맞물려 함께 만드는 공동 창작.</p></div>
+  </div>
+  <div class="warm navybar" style="margin-top:14px">
+    <b style="color:#0F172A">이 문서의 용도</b>
+    <p class="small" style="margin:4px 0 0">EDIT의 정체성과 사업 방향, DJ·BJ 가입 제안을 하나로 정리한 대외 배포용 공식 안내서입니다.</p>
+  </div>
+  <div class="ftr"><span>EDIT · 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</span><span>02 / 08</span></div>
+</section>
+
+<!-- P.3 BRAND IDENTITY -->
+<section class="page">
+  <div class="hdr"><span>01 — BRAND IDENTITY</span><span>EDIT — OFFICIAL PROPOSAL 2026</span></div>
+  <hr class="rule">
+  <h1>1부 · EDIT 브랜드 소개</h1>
+  <div class="warm" style="margin-top:6px">
+    <p style="font-family:'Noto Serif KR','Noto Serif CJK KR',serif;font-size:12.5pt;color:#0F172A;line-height:1.75;margin:0">
+      EDIT은 단순한 방송팀이나 팬클럽이 아닌, 독립 크리에이터·엔터테인먼트 조직입니다. 서로 다른 취향과 개성을 가진 창작자들이 모여 하나의 콘텐츠를 만들어가는 것이 EDIT의 핵심 콘셉트입니다.</p>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div>
+      <div class="label" style="margin-top:0">BRAND IDENTITY</div>
+      <table>
+        <tbody>
+          <tr><td>브랜드 이미지</td><td>다채로운 색상과 개성</td></tr>
+          <tr><td>디자인</td><td>현대적이고 세련된 스타일</td></tr>
+          <tr><td>분위기</td><td>전문적이면서 자유로운 창작</td></tr>
+          <tr><td>지향점</td><td>엔터테인먼트 기업</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="label" style="margin-top:0">CORE VALUES</div>
+      <div class="card" style="padding:12px 14px;margin-bottom:8px"><b style="color:#0F172A">01 개성 존중</b><br><span class="small muted">서로 다른 취향과 색을 인정하는 팀 문화</span></div>
+      <div class="card" style="padding:12px 14px;margin-bottom:8px"><b style="color:#0F172A">02 협업 창작</b><br><span class="small muted">기획·진행·소통·기술이 맞물리는 공동 제작</span></div>
+      <div class="card" style="padding:12px 14px;margin-bottom:8px"><b style="color:#0F172A">03 현대적 세련</b><br><span class="small muted">과장 없이 정돈된 브랜드 경험</span></div>
+      <div class="card" style="padding:12px 14px"><b style="color:#0F172A">04 자유와 책임</b><br><span class="small muted">전문성을 바탕으로 자유롭게 시도</span></div>
+    </div>
+  </div>
+  <div class="label">ROLES</div>
+  <h2>극야와 EDIT의 역할 구분</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="label" style="margin-top:0">FOUNDER · DIRECTOR</div>
+      <div style="font-size:19pt;font-weight:700;color:#0F172A">극야</div>
+      <b style="color:#0F172A;font-size:9.4pt">창립자 · 총괄 책임자</b>
+      <p class="small" style="margin-top:8px">방송 진행과 콘텐츠 기획, 조직 운영을 총괄하는 개인 활동명이자 리더입니다. 자연스럽고 편안한 대화 중심의 진행을 지향합니다.</p>
+    </div>
+    <div class="card soft">
+      <div class="label" style="margin-top:0">ORGANIZATION · BRAND</div>
+      <div style="font-family:'Playfair Display',Georgia,serif;font-size:19pt;font-weight:900;color:#0F172A">EDIT</div>
+      <b style="color:#0F172A;font-size:9.4pt">독립 크리에이터·엔터테인먼트 조직</b>
+      <p class="small" style="margin-top:8px">방송·YouTube·콘텐츠·창작자 협업이 이루어지는 조직 브랜드입니다. 극야 개인의 방송 활동과 EDIT의 조직 활동은 구분됩니다.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px;padding:14px 18px">
+    <span class="label" style="margin:0 14px 0 0">NOTE</span>
+    <span class="small">EDIT의 모든 구성원이 극야 개인의 방송에 소속된 것은 아니며, 각 창작자의 개성과 개인 활동을 존중합니다.</span>
+  </div>
+  <div class="ftr"><span>EDIT · 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</span><span>03 / 08</span></div>
+</section>
+
+<!-- P.4 BUSINESS PLAN 1 -->
+<section class="page">
+  <div class="hdr"><span>02 — BUSINESS PLAN · PART 1</span><span>EDIT — OFFICIAL PROPOSAL 2026</span></div>
+  <hr class="rule">
+  <h1>2부 · 사업계획서 ① 성장 전략 &amp; 확장 로드맵</h1>
+  <p style="margin-top:6px">오디오·라이브 방송에서 출발해 YouTube·숏폼·멀티 플랫폼 콘텐츠로 확장합니다. 특정 플랫폼에 종속되지 않는 독자 브랜드를 향해 단계적으로 나아갑니다.</p>
+  <div class="grid3">
+    <div class="card soft"><b style="color:#0F172A">멀티 플랫폼</b><br><span class="small muted">라이브·오디오·영상을 아우르는 유통 구조</span></div>
+    <div class="card soft"><b style="color:#0F172A">포맷 확장</b><br><span class="small muted">토크·초대석·합동 프로젝트·숏폼</span></div>
+    <div class="card soft"><b style="color:#0F172A">브랜드 독립성</b><br><span class="small muted">플랫폼이 아닌 EDIT 이름으로 축적</span></div>
+  </div>
+  <div class="label">ROADMAP</div>
+  <h2>단계별 확장 로드맵</h2>
+  <div class="timeline">
+    <div><div class="ph">PHASE 1</div><div class="dot">1</div><b style="color:#0F172A">기반 구축</b><p class="small muted">핵심 포맷을 정립하고 역할별 협업 체계를 구축합니다.</p></div>
+    <div><div class="ph">PHASE 2</div><div class="dot">2</div><b style="color:#0F172A">콘텐츠·채널 확장</b><p class="small muted">YouTube·숏폼·클립으로 채널과 유통을 넓힙니다.</p></div>
+    <div><div class="ph">PHASE 3</div><div class="dot">3</div><b style="color:#0F172A">브랜드·수익 다각화</b><p class="small muted">스폰서십·굿즈·합동 이벤트·브랜드 협업을 단계별로 협의합니다.</p></div>
+    <div><div class="ph">PHASE 4</div><div class="dot">4</div><b style="color:#0F172A">독자 IP·정규 라인업</b><p class="small muted">정규 시리즈와 독자 포맷 IP, 상시 라인업을 운영합니다.</p></div>
+  </div>
+  <div class="label">CONTENT PORTFOLIO</div>
+  <h2>콘텐츠 포트폴리오</h2>
+  <div class="grid2">
+    <div class="card"><b style="color:#0F172A">토크 · 초대석 포맷</b><p class="small" style="margin-top:6px">게스트를 초대해 자연스러운 대화와 미니 게임으로 풀어가는 토크 포맷</p></div>
+    <div class="card"><b style="color:#0F172A">합동 프로젝트</b><p class="small" style="margin-top:6px">여러 창작자가 한 주제로 모여 만드는 공동 콘텐츠와 릴레이 이벤트</p></div>
+    <div class="card"><b style="color:#0F172A">오디오 · 영상 시리즈</b><p class="small" style="margin-top:6px">라이브 방송을 넘어 다시 보고 들을 수 있는 시리즈형 콘텐츠</p></div>
+    <div class="card"><b style="color:#0F172A">창립 기념 콘텐츠</b><p class="small" style="margin-top:6px">11월 10일 창립 기념 'We are EDIT.' 등 브랜드 기념 프로젝트</p></div>
+  </div>
+  <div class="ftr"><span>EDIT · 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</span><span>04 / 08</span></div>
+</section>
+
+<!-- P.5 BUSINESS PLAN 2 -->
+<section class="page">
+  <div class="hdr"><span>02 — BUSINESS PLAN · PART 2</span><span>EDIT — OFFICIAL PROPOSAL 2026</span></div>
+  <hr class="rule">
+  <h1>2부 · 사업계획서 ② 기능별 조직 체계 &amp; 수익 모델</h1>
+  <div class="label" style="margin-top:6px">ORGANIZATION</div>
+  <h2>기능 중심 협업 조직도 <span class="muted small" style="float:right;font-weight:400">직책이 아닌 역할(기능) 중심</span></h2>
+  <div class="org">
+    <div class="box top">총괄 디렉팅<small>조직 방향 · 의사결정</small></div>
+    <div class="conn"></div>
+    <div class="box two">부총괄 · 운영<small>일정 · 실무 조율</small></div>
+    <div class="conn"></div>
+    <div class="bus"></div>
+    <div class="grid4" style="margin-top:-1px">
+      <div class="box">콘텐츠 기획<small>포맷·시리즈 기획과 구성</small></div>
+      <div class="box">방송 · 진행<small>라이브·토크·초대석 진행</small></div>
+      <div class="box">소통 · 커뮤니티<small>청취자·팬 소통과 운영</small></div>
+      <div class="box">기술지원<small>믹싱·일러스트·영상 편집</small></div>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:8px">참여 규모와 활동에 따라 유연하게 운영되며, 각 기능은 프로젝트 단위로 협업합니다.</p>
+  <div class="label">REVENUE &amp; GROWTH MODEL</div>
+  <h2>수익·성장 구조 개념도</h2>
+  <div style="display:grid;grid-template-columns:92px 22px repeat(5,1fr);gap:6px;align-items:center">
+    <div style="background:#0F172A;color:#fff;border-radius:6px;padding:12px 6px;text-align:center"><b style="font-family:'Playfair Display',Georgia,serif;font-size:13pt">EDIT</b><br><span style="color:#EFE4C6;font-size:7.4pt">콘텐츠 자산</span></div>
+    <div style="text-align:center;color:#0F172A">→</div>
+    <div class="pill">콘텐츠 광고<small>영상·오디오</small></div>
+    <div class="pill">스폰서십<small>시리즈 협찬</small></div>
+    <div class="pill">굿즈<small>브랜드 상품</small></div>
+    <div class="pill">합동 이벤트<small>공동 기획</small></div>
+    <div class="pill">브랜드 협업<small>제휴 콘텐츠</small></div>
+  </div>
+  <div class="card soft" style="margin-top:14px">
+    <b style="color:#0F172A">적용 원칙</b>
+    <p class="small" style="margin:8px 0 0">· 모든 수익 모델은 콘텐츠가 쌓이는 순서에 맞춰 추후 단계별 적용 및 협의로 정합니다.</p>
+    <p class="small" style="margin:4px 0 0">· 매출 규모·비중·시점 등은 미확정이며, 본 문서에는 추정 수치를 기재하지 않습니다.</p>
+    <p class="small" style="margin:4px 0 0">· 사업자 등록·법인 형태·계약 구조 등은 추후 협의 사항으로 남겨 둡니다.</p>
+  </div>
+  <div class="card" style="margin-top:12px;padding:12px 18px">
+    <span class="label" style="margin:0 18px 0 0">성장의 우선순위</span>
+    <b style="color:#0F172A">콘텐츠의 질 · 창작자의 자율성 · 지속 가능한 구조</b>
+  </div>
+  <div class="ftr"><span>EDIT · 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</span><span>05 / 08</span></div>
+</section>
+
+<!-- P.6 JOIN 1 -->
+<section class="page">
+  <div class="hdr"><span>03 — JOIN EDIT · PART 1</span><span>EDIT — OFFICIAL PROPOSAL 2026</span></div>
+  <hr class="rule">
+  <h1>3부 · DJ · BJ 가입 제안서 ① 왜 EDIT인가</h1>
+  <table style="margin-top:8px">
+    <thead><tr><th style="width:21%">구분</th><th style="width:39%">혼자 방송할 때</th><th>EDIT와 함께할 때</th></tr></thead>
+    <tbody>
+      <tr><td>기획 부담</td><td>모든 기획을 혼자 고민</td><td>기획·포맷을 함께 나누는 공동 설계</td></tr>
+      <tr><td>제작·기술지원</td><td>장비·믹싱·디자인을 직접 해결</td><td>믹싱·일러스트·편집 기술지원 협업</td></tr>
+      <tr><td>합동 노출</td><td>단독 방송에 머무름</td><td>합동 프로젝트·교차 출연으로 노출 확대</td></tr>
+      <tr><td>브랜드 신뢰도</td><td>개인 브랜드에만 의존</td><td>조직 브랜드와 개인 브랜드의 시너지</td></tr>
+      <tr><td>장기 커리어 확장</td><td>활동 범위 확장에 한계</td><td>방송·영상·기획·기술로 역할 확장</td></tr>
+    </tbody>
+  </table>
+  <div class="label">OPEN ROLES</div>
+  <h2>모집 분야</h2>
+  <div class="grid4">
+    <div class="card"><span class="num">01</span><br><b style="color:#0F172A">방송 진행 DJ·BJ</b><p class="small muted" style="margin-top:4px">라이브·토크·초대석 진행</p></div>
+    <div class="card"><span class="num">02</span><br><b style="color:#0F172A">콘텐츠 기획</b><p class="small muted" style="margin-top:4px">포맷·시리즈 기획과 구성</p></div>
+    <div class="card"><span class="num">03</span><br><b style="color:#0F172A">소통 · 커뮤니티</b><p class="small muted" style="margin-top:4px">청취자·팬 소통과 운영</p></div>
+    <div class="card"><span class="num">04</span><br><b style="color:#0F172A">기술지원</b><p class="small muted" style="margin-top:4px">믹싱·일러스트·영상 편집</p></div>
+  </div>
+  <div class="label">BENEFITS</div>
+  <h2>크리에이터가 얻는 4대 핵심 혜택</h2>
+  <div class="grid2">
+    <div class="card soft"><span class="num">01</span> <span class="title" style="margin-left:14px">공동 제작</span><p class="small" style="margin-top:10px">기획·구성의 부담을 나누고, 함께 완성도를 높입니다.</p></div>
+    <div class="card soft"><span class="num">02</span> <span class="title" style="margin-left:14px">수익 증대 컨설팅</span><p class="small" style="margin-top:10px">채널 방향성과 콘텐츠 구성, 수익화 전략을 함께 점검하고 성장 방안을 제안합니다.</p></div>
+    <div class="card soft"><span class="num">03</span> <span class="title" style="margin-left:14px">상호 성장</span><p class="small" style="margin-top:10px">합동 콘텐츠와 교차 출연으로 서로의 노출을 넓힙니다.</p></div>
+    <div class="card soft"><span class="num">04</span> <span class="title" style="margin-left:14px">자율성 존중</span><p class="small" style="margin-top:10px">개인 방송과 개성은 그대로, 가능한 만큼 유연하게 참여합니다.</p></div>
+  </div>
+  <div class="ftr"><span>EDIT · 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</span><span>06 / 08</span></div>
+</section>
+
+<!-- P.7 JOIN 2 -->
+<section class="page">
+  <div class="hdr"><span>03 — JOIN EDIT · PART 2</span><span>EDIT — OFFICIAL PROPOSAL 2026</span></div>
+  <hr class="rule">
+  <h1>3부 · DJ · BJ 가입 제안서 ② 합류 프로세스 &amp; 협업 조건</h1>
+  <div class="label" style="margin-top:6px">PROCESS</div>
+  <h2>4단계 합류 절차</h2>
+  <div class="grid4">
+    <div class="step"><div class="num">01</div><b style="color:#0F172A;display:block;margin-top:8px">지원 / 문의</b><p class="small muted" style="margin-top:4px">관심 분야와 활동 이력을 간단히 전달합니다.</p></div>
+    <div class="step"><div class="num">02</div><b style="color:#0F172A;display:block;margin-top:8px">캐주얼 인터뷰</b><p class="small muted" style="margin-top:4px">서로의 방향과 취향을 편하게 확인합니다.</p></div>
+    <div class="step"><div class="num">03</div><b style="color:#0F172A;display:block;margin-top:8px">역할·조건 협의 및 온보딩</b><p class="small muted" style="margin-top:4px">역할·조건·수익 기준을 문서로 합의합니다.</p></div>
+    <div class="step"><div class="num">04</div><b style="color:#0F172A;display:block;margin-top:8px">첫 프로젝트 합류</b><p class="small muted" style="margin-top:4px">합동 콘텐츠나 소규모 프로젝트로 시작합니다.</p></div>
+  </div>
+  <div class="label">CHECKLIST</div>
+  <h2>지원 안내 체크리스트</h2>
+  <div class="warm navybar" style="border-left-color:#B8912E">
+    <div class="grid2" style="gap:6px 30px">
+      <ul class="check">
+        <li>활동명(닉네임)과 주로 다루는 분야</li>
+        <li>주당 활동 가능 시간대와 희망 역할</li>
+        <li>개인 방송·다른 활동 병행 여부</li>
+      </ul>
+      <ul class="check">
+        <li>방송·영상·디자인 포트폴리오 링크 (있을 경우)</li>
+        <li>활용 가능한 툴 또는 지원 희망 분야</li>
+        <li>궁금한 점 또는 제안하고 싶은 기획</li>
+      </ul>
+    </div>
+  </div>
+  <div class="label">TERMS &amp; PRINCIPLES</div>
+  <h2>협업 조건 및 운영 원칙</h2>
+  <div class="principle"><b style="color:#B8912E;font-family:'Playfair Display',Georgia,serif">01</b> &nbsp;<b style="color:#0F172A">개별 활동의 자율성 존중</b>
+    <p class="small" style="margin:4px 0 0 26px">EDIT 활동과 개인 방송·다른 플랫폼 활동은 병행할 수 있으며, 일정은 서로 협의해 조율합니다.</p></div>
+  <div class="principle"><b style="color:#B8912E;font-family:'Playfair Display',Georgia,serif">02</b> &nbsp;<b style="color:#0F172A">사전 합의 후 확정</b>
+    <p class="small" style="margin:4px 0 0 26px">수익 배분·저작권·권리 기준은 활동 전 사전 합의서와 협의로 명확히 정합니다.</p></div>
+  <div class="principle"><b style="color:#B8912E;font-family:'Playfair Display',Georgia,serif">03</b> &nbsp;<b style="color:#0F172A">비속·강압적 계약 없음</b>
+    <p class="small" style="margin:4px 0 0 26px">일방적 의무나 강제 독점 조건을 두지 않으며, 동의하지 않은 조건은 요구하지 않습니다.</p></div>
+  <div class="ftr"><span>EDIT · 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</span><span>07 / 08</span></div>
+</section>
+
+<!-- P.8 FAQ & CONTACT -->
+<section class="page">
+  <div class="hdr"><span>04 — FAQ &amp; CONTACT</span><span>EDIT — OFFICIAL PROPOSAL 2026</span></div>
+  <hr class="rule">
+  <h1>4부 · 자주 묻는 질문 &amp; 공식 문의</h1>
+  <div style="margin-top:14px">
+    <p class="faqq"><span class="qbadge">Q</span>1. 개인 방송을 계속해도 되나요?</p>
+    <p class="small" style="margin-left:28px">네. 개별 활동의 자율성을 존중하며, EDIT 활동과 개인 방송·다른 플랫폼 활동을 병행할 수 있습니다.</p>
+    <hr class="rule" style="margin:18px 0">
+    <p class="faqq"><span class="qbadge">Q</span>2. 특정 플랫폼 전용인가요?</p>
+    <p class="small" style="margin-left:28px">아닙니다. 오디오·라이브 방송을 기반으로 YouTube·숏폼 등 멀티 플랫폼 콘텐츠를 지향합니다.</p>
+    <hr class="rule" style="margin:18px 0">
+    <p class="faqq"><span class="qbadge">Q</span>3. 편집·기술지원은 어디까지 받을 수 있나요?</p>
+    <p class="small" style="margin-left:28px">믹싱·일러스트·영상 편집 등 기술지원 파트와 프로젝트 단위로 협업하며, 지원 범위는 협의로 정합니다.</p>
+    <hr class="rule" style="margin:18px 0">
+    <p class="faqq"><span class="qbadge">Q</span>4. 활동 강도나 의무가 정해져 있나요?</p>
+    <p class="small" style="margin-left:28px">고정된 의무나 최소 할당을 두지 않으며, 참여 가능한 일정과 역할에 맞춰 협의합니다.</p>
+    <hr class="rule" style="margin:18px 0">
+    <p class="faqq"><span class="qbadge">Q</span>5. 수익 배분·계약(법인) 상태는 어떻게 되나요?</p>
+    <p class="small" style="margin-left:28px">수익 배분·저작권·권리 기준은 사전 합의서와 협의로 확정합니다. 매출 규모·법인 형태 등은 추후 단계별 협의 사항입니다.</p>
+    <hr class="rule" style="margin:18px 0">
+    <p class="faqq"><span class="qbadge">Q</span>6. 탈퇴·휴식은 자유롭나요?</p>
+    <p class="small" style="margin-left:28px">휴식과 탈퇴는 언제든 요청할 수 있으며, 진행 중인 프로젝트의 마무리 범위만 서로 조율합니다.</p>
+    <hr class="rule" style="margin:18px 0">
+  </div>
+  <div class="notice" style="margin-top:30px">
+    본 문서는 EDIT 대외 안내용 공식 제안서이며,<br>세부 계약·수익 배분·일정은 개별 협의 후 확정됩니다.
+  </div>
+  <div class="ftr"><span>EDIT · 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</span><span>08 / 08</span></div>
+</section>
+</body>
+</html>

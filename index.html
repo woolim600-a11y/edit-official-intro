@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDIT — 공식 웹사이트 · 당신의 취향을 수정해드릴 편집자들의 모임</title>
+<meta name="description" content="EDIT은 서로 다른 취향과 개성을 가진 창작자들이 모여 하나의 콘텐츠를 만들어가는 독립 크리에이터·엔터테인먼트 조직입니다. 브랜드 소개, 핵심 가치, 모집 분야, 성장 로드맵, 가입 안내를 한곳에서 만나보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EDIT — 공식 웹사이트">
+<meta property="og:description" content="당신의 취향을 수정해드릴 편집자들의 모임. 독립 크리에이터·엔터테인먼트 조직 EDIT의 공식 소개 페이지.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-style='italic' fill='%23B8912E'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,600&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+:root{
+  --navy:#0F172A; --navy-2:#17223B; --gold:#B8912E; --gold-l:#E7D5A3;
+  --ink:#0F172A; --body:#374151; --muted:#6B7280; --hair:#E5E7EB;
+  --paper:#FFFFFF; --warm:#FAF8F3; --card:#F8FAFC; --line-d:rgba(255,255,255,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--body);font:16px/1.8 Pretendard,"Pretendard Variable","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+img{display:block;max-width:100%}
+em{font-style:normal}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:12px 4vw;background:rgba(255,255,255,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--hair)}
+.brand{font:800 28px/1 'Playfair Display',Georgia,serif;letter-spacing:.15em;white-space:nowrap;color:var(--navy)}
+.brand span{color:var(--gold);font-size:14px;margin-left:2px}
+.brand em{display:block;font:600 9px/1.6 'Pretendard',sans-serif;letter-spacing:.26em;color:var(--muted);margin-top:2px}
+nav{display:flex;gap:clamp(12px,1.9vw,30px);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--navy)}
+nav a{transition:color .2s}
+nav a:hover{color:var(--gold)}
+.navlive{font-size:11px;font-weight:700;letter-spacing:.12em;border:1px solid var(--navy);padding:9px 15px;color:var(--navy);transition:background .2s,color .2s;white-space:nowrap}
+.navlive:hover{background:var(--navy);color:#fff}
+
+/* ---------- shared ---------- */
+section{padding:clamp(64px,8.5vw,136px) 8vw;scroll-margin-top:82px;position:relative}
+.kick{font-size:11px;letter-spacing:.24em;font-weight:700;color:var(--gold);display:block}
+h1,h2,h3{font-family:'Playfair Display','Noto Serif KR',Georgia,serif;color:var(--navy);font-weight:500}
+h2{font-size:clamp(44px,6.6vw,108px);line-height:.95;letter-spacing:-.035em;margin:20px 0 26px}
+h2 i{font-style:italic;font-weight:400;color:var(--gold)}
+p{line-height:1.9;margin:0 0 10px}
+.lead{font-size:clamp(16px,1.35vw,19px);color:var(--body)}
+.cta{display:inline-flex;align-items:center;gap:18px;border:1px solid currentColor;padding:12px 22px;font-size:13px;letter-spacing:.06em;transition:background .2s,color .2s,border-color .2s}
+.cta:hover{background:var(--gold-l);color:var(--navy);border-color:var(--gold-l)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{height:calc(100svh - 66px);min-height:640px;max-height:1020px;padding:6vw 7vw 96px;display:flex;align-items:center;
+  position:relative;overflow:hidden;isolation:isolate;background:var(--navy);color:#fff}
+.hero-art{position:absolute;inset:0;z-index:-2}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(15,23,42,.96),rgba(15,23,42,.72) 42%,rgba(15,23,42,.15) 78%)}
+.hero-copy{max-width:640px;position:relative}
+.hero .kick{color:var(--gold-l)}
+.hero-kicker{font-size:12px;letter-spacing:.44em;margin-top:26px;color:var(--gold-l);font-weight:600}
+.hero h1{font-size:clamp(96px,15vw,216px);font-style:italic;font-weight:500;line-height:.9;letter-spacing:-.04em;margin:6px 0 18px;color:#fff}
+.hero h1 span{color:var(--gold-l);font-style:normal}
+.tagline{font-size:clamp(19px,2.2vw,30px);font-weight:600;line-height:1.5;color:#fff;margin:0 0 10px}
+.hero p.sub{color:#B6C2D6;margin:0}
+.date{font-size:20px;letter-spacing:.22em;margin-top:26px;color:#fff}
+.date i{font-style:normal;color:var(--gold-l)}
+.count{font-size:11px;letter-spacing:.18em;margin:6px 0 22px;color:var(--gold-l)}
+.hero .cta:hover{background:var(--gold-l);color:var(--navy);border-color:var(--gold-l)}
+.hero-index,.scroll{position:absolute;bottom:24px;font-size:10px;letter-spacing:.22em;color:#B6C2D6}
+.hero-index{right:4vw}
+.scroll{left:7vw;transition:color .2s}
+.scroll:hover{color:var(--gold-l)}
+@keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-copy{animation:arrive .9s ease both}
+
+/* ---------- 01 about ---------- */
+.about{background:#fff}
+.frame{position:relative;padding:0 22px 22px 0}
+.frame:after{content:'';position:absolute;inset:22px 0 0 22px;border:1px solid var(--gold);opacity:.55;z-index:0;pointer-events:none}
+.monogram{position:relative;z-index:1;width:100%;aspect-ratio:4/4.5;background:linear-gradient(150deg,#0F172A 0%,#1B2947 62%,#2B2513 100%);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:hidden}
+.monogram:before{content:'';position:absolute;inset:18px;border:1px solid rgba(231,213,163,.35);pointer-events:none}
+.mg-mark{color:var(--gold-l);font-size:20px;letter-spacing:.4em;margin-bottom:14px}
+.mg-word{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(64px,8.4vw,116px);letter-spacing:.06em;line-height:1}
+.mg-rule{width:56px;height:2px;background:var(--gold);margin:20px 0 16px}
+.mg-sub{font-size:10px;letter-spacing:.32em;color:var(--gold-l);font-weight:600}
+.mg-slogan{margin-top:22px;font-family:'Noto Serif KR','Playfair Display',serif;font-size:clamp(14px,1.25vw,17px);color:#CBD5E1;line-height:1.7}
+.about h2{margin-bottom:18px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px;border-top:1px solid var(--hair);padding-top:22px;margin-top:26px}
+.facts small{display:block;font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.facts b{display:block;font-weight:600;color:var(--navy);margin-top:2px;font-size:15px}
+.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(48px,6vw,84px);border-top:1px solid var(--hair);padding-top:clamp(34px,4vw,56px)}
+.spec{width:100%;border-collapse:collapse;font-size:14.5px}
+.spec td{padding:11px 4px;border-bottom:1px solid var(--hair);vertical-align:top}
+.spec td:first-child{width:34%;font-weight:700;color:var(--navy);letter-spacing:.02em}
+.rolecard{border:1px solid var(--hair);padding:20px 22px;background:#fff;margin-bottom:10px}
+.rolecard.soft{background:var(--card)}
+.rolecard .kick{margin-bottom:6px}
+.rolecard .name{font-size:22px;font-weight:700;color:var(--navy);font-family:'Playfair Display','Noto Serif KR',serif;line-height:1.2}
+.rolecard .name.en{font-weight:900;font-style:italic}
+.rolecard b{display:block;color:var(--navy);font-size:14px;margin-top:2px}
+.rolecard p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.note{border-left:3px solid var(--gold);background:var(--warm);padding:14px 18px;font-size:13.5px;color:var(--body);margin-top:12px}
+.note b{color:var(--navy);letter-spacing:.12em;font-size:11px;margin-right:10px}
+
+/* ---------- 02 story ---------- */
+.story{padding:0;display:grid;grid-template-columns:1.08fr 1fr;background:var(--navy);color:#fff;align-items:stretch}
+.story-art{position:relative;min-height:520px;overflow:hidden;background:#101A30}
+.story-art svg{position:absolute;inset:0;width:100%;height:100%}
+.story-copy{padding:clamp(56px,7vw,124px) 6vw;display:flex;flex-direction:column;justify-content:center}
+.story .kick{color:var(--gold-l)}
+.story h2{color:#fff;font-size:clamp(44px,5.6vw,96px)}
+.story h2 i{color:var(--gold-l)}
+.story p{color:#B6C2D6}
+.story .cta{color:#fff;align-self:flex-start;margin-top:14px}
+.story .cta:hover{background:var(--gold-l);color:var(--navy);border-color:var(--gold-l)}
+.pillrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 26px}
+.pill2{border:1px solid var(--line-d);padding:12px 14px;background:rgba(255,255,255,.03)}
+.pill2 b{display:block;color:#fff;font-size:13.5px}
+.pill2 small{color:#94A3B8;font-size:11.5px;line-height:1.6;display:block;margin-top:2px}
+
+/* ---------- 03 values / 06 archive ---------- */
+.values{background:var(--warm)}
+.values .lead,.archive .lead{margin-bottom:42px}
+.artgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cardbtn{border:0;background:none;padding:0;text-align:left;min-width:0;display:block;width:100%}
+.card-art{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:#fff;transition:transform .3s ease,filter .3s ease}
+.card-art.v1{background:linear-gradient(155deg,#0F172A,#1C2946)}
+.card-art.v2{background:linear-gradient(155deg,#17223B,#0F172A)}
+.card-art.v3{background:linear-gradient(155deg,#0F172A 52%,#2B2412)}
+.card-art.v4{background:linear-gradient(155deg,#1B2748,#33405E)}
+.card-art:after{content:'';position:absolute;inset:12px;border:1px solid rgba(231,213,163,.28);pointer-events:none}
+.card-art .art-no{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(34px,3.4vw,54px);line-height:1;color:var(--gold-l)}
+.card-art .art-word{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(24px,2.4vw,38px);line-height:1.05;letter-spacing:-.02em;margin-top:auto}
+.card-art .art-tag{font-size:9.5px;letter-spacing:.26em;color:var(--gold-l);font-weight:600;margin-top:8px}
+.cardbtn:hover .card-art{transform:translateY(-5px);filter:brightness(1.1)}
+.cardbtn small{display:block;margin-top:14px;font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.cardbtn p{margin:4px 0 0;font-weight:600;color:var(--navy);line-height:1.5}
+.cardbtn .more{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+
+/* ---------- lightbox dialog ---------- */
+dialog{border:0;padding:0;background:var(--paper);max-width:min(600px,92vw);width:100%;color:var(--body)}
+dialog::backdrop{background:rgba(15,23,42,.76)}
+.dlg-head{background:var(--navy);color:#fff;padding:26px 30px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative}
+.dlg-head .kick{color:var(--gold-l)}
+.dlg-head h3{margin:6px 0 0;font-size:clamp(26px,4vw,36px);color:#fff;line-height:1.1}
+.dlg-head h3 i{font-style:italic;color:var(--gold-l)}
+.dlg-close{border:0;background:none;color:#fff;font-size:22px;line-height:1;padding:4px 6px;opacity:.85}
+.dlg-close:hover{opacity:1;color:var(--gold-l)}
+.dlg-body{padding:24px 30px 30px}
+.dlg-body p{margin:0 0 12px;font-size:15px}
+.dlg-body .dlg-note{font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:18px 0 0}
+
+/* ---------- 04 roles ---------- */
+.roles{background:#F2F4F8}
+.roleframe{position:relative;z-index:1;background:var(--navy);color:#fff;min-height:430px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(26px,3.4vw,44px);overflow:hidden}
+.roleframe:before{content:'';position:absolute;inset:14px;border:1px solid rgba(231,213,163,.3);pointer-events:none}
+.rp-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.rp-no{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(54px,6vw,88px);line-height:.9;color:var(--gold-l);transition:opacity .3s}
+.rp-en{font-size:10px;letter-spacing:.3em;color:var(--gold-l);font-weight:600;margin-top:8px}
+.rp-title{font-family:'Playfair Display','Noto Serif KR',serif;font-size:clamp(26px,3.4vw,40px);font-weight:500;margin:22px 0 8px;line-height:1.15;color:#fff}
+.rp-lead{color:#fff;font-size:15px;margin:0 0 2px}
+.rp-desc{color:#B6C2D6;font-size:14px;margin:0 0 16px}
+.rp-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rp-list li{position:relative;padding-left:16px;font-size:13.5px;color:#E2E8F0}
+.rp-list li:before{content:'';position:absolute;left:0;top:9px;width:6px;height:1.5px;background:var(--gold)}
+.rp-anim{animation:arrive .45s ease both}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choices button{border:1px solid #C9D0DC;background:transparent;text-align:left;padding:13px 14px;font-size:14px;color:var(--navy);transition:background .2s,color .2s,border-color .2s}
+.choices button:hover{border-color:var(--navy)}
+.choices button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.choices button small{display:block;font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+.choices button.active small{color:var(--gold-l)}
+.role-note{font-size:12.5px;color:var(--muted);margin-top:16px;border-top:1px solid #D8DEE8;padding-top:14px}
+
+/* ---------- 05 roadmap ---------- */
+.roadmap{background:var(--navy);color:#fff}
+.roadmap .kick{color:var(--gold-l)}
+.roadmap h2{color:#fff}
+.roadmap h2 i{color:var(--gold-l)}
+.roadmap .lead{color:#B6C2D6}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px);margin-top:10px}
+.phase{border-top:1px solid var(--line-d);padding-top:20px}
+.phase .ph{font-size:10px;letter-spacing:.26em;color:var(--gold-l);font-weight:700}
+.phase .dot{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-l);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:17px;margin:14px 0}
+.phase b{display:block;color:#fff;font-size:16.5px;line-height:1.4}
+.phase p{color:#94A3B8;font-size:13.5px;margin:8px 0 0}
+.quote{border-left:3px solid var(--gold);background:rgba(255,255,255,.05);padding:18px 24px;margin-top:clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.quote .kick{margin:0}
+.quote b{color:#fff;font-size:clamp(17px,1.7vw,22px);font-weight:600;letter-spacing:-.01em}
+
+/* ---------- 06 archive ---------- */
+.archive{background:#fff}
+.revenue{margin-top:clamp(44px,5vw,72px);border-top:1px solid var(--hair);padding-top:clamp(30px,3.4vw,48px)}
+.revenue h3{font-size:clamp(24px,2.6vw,34px);margin:10px 0 20px;line-height:1.15}
+.revenue h3 i{font-style:italic;color:var(--gold)}
+.streams{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stream{border:1px solid var(--hair);background:var(--card);padding:14px 16px}
+.stream b{display:block;color:var(--navy);font-size:14.5px}
+.stream small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.rules{margin:22px 0 0;padding:16px 20px;background:var(--warm);border-left:3px solid var(--gold);font-size:13px;color:var(--body);list-style:none}
+.rules li{position:relative;padding-left:12px;margin:4px 0}
+.rules li:before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+/* ---------- 07 join ---------- */
+.join{background:linear-gradient(125deg,#F7F3E9,#EDF2F8)}
+.join .split{align-items:start}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.benefit{border-top:1px solid var(--hair);padding-top:14px}
+.benefit .no{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--gold);font-size:22px;line-height:1}
+.benefit b{display:block;color:var(--navy);font-size:15px;margin-top:4px}
+.benefit p{font-size:12.5px;color:var(--muted);line-height:1.65;margin:4px 0 0}
+.gift-card{padding:clamp(22px,3.4vw,46px);border:1px solid #D4CBB8;background:rgba(255,255,255,.78)}
+.gift-art{width:100%;aspect-ratio:16/9;background:linear-gradient(140deg,#0F172A 0%,#1C2A4A 60%,#2E2713 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;position:relative;margin-bottom:24px;overflow:hidden}
+.gift-art:before{content:'';position:absolute;inset:14px;border:1px solid rgba(231,213,163,.35)}
+.gift-art .ga-mark{font-size:12px;letter-spacing:.4em;color:var(--gold-l);margin-bottom:8px}
+.gift-art .ga-word{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(44px,5vw,72px);letter-spacing:.1em;line-height:1}
+.gift-art .ga-sub{font-size:10px;letter-spacing:.3em;color:var(--gold-l);margin-top:10px;font-weight:600}
+.gift-card h3{font-size:clamp(20px,2vw,25px);margin:10px 0 6px;line-height:1.3}
+.gift-card p.small{font-size:13.5px;color:var(--body);margin:0 0 4px}
+.gift-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.gift-buttons .cta{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gift-buttons .cta:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.gift-note{font-size:12px;color:var(--muted);margin:6px 0 10px}
+.gift-card details{border-top:1px solid var(--hair);padding-top:14px;margin-top:12px;font-size:14px}
+.gift-card summary{cursor:pointer;font-weight:700;color:var(--navy);letter-spacing:.01em}
+.gift-card details ol,.gift-card details ul{margin:10px 0 4px;padding-left:20px;font-size:13.5px;color:var(--body)}
+.gift-card details li{margin:6px 0}
+.gift-card details li b{color:var(--navy)}
+.tablewrap{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--hair);padding-top:clamp(28px,3vw,42px);overflow-x:auto}
+.tablewrap h3{font-size:clamp(22px,2.4vw,32px);margin:10px 0 18px;line-height:1.2}
+.compare{width:100%;border-collapse:collapse;font-size:14px;min-width:560px;background:#fff}
+.compare th,.compare td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hair);vertical-align:top}
+.compare thead th{background:var(--navy);color:#fff;font-weight:700;border-bottom:0}
+.compare thead th:last-child{color:var(--gold-l)}
+.compare tbody td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.compare tbody tr:nth-child(odd) td{background:var(--card)}
+
+/* ---------- 08 faq ---------- */
+.faq{background:#fff}
+.faqlist{margin-top:8px;border-top:1px solid var(--hair)}
+.faqitem{border-bottom:1px solid var(--hair)}
+.faqitem summary{cursor:pointer;list-style:none;padding:18px 0;display:flex;gap:14px;align-items:flex-start;font-weight:700;color:var(--navy);font-size:clamp(15px,1.5vw,18px);line-height:1.5}
+.faqitem summary::-webkit-details-marker{display:none}
+.faqitem summary .qbadge{flex:0 0 auto;width:24px;height:24px;border-radius:4px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:15px;margin-top:1px}
+.faqitem summary:after{content:'+';margin-left:auto;color:var(--gold);font-size:22px;line-height:1.2;font-weight:400}
+.faqitem[open] summary:after{content:'–'}
+.faqitem .ans{padding:0 0 20px 38px;font-size:14.5px;color:var(--body);line-height:1.85}
+.notice{border:1px solid var(--hair);text-align:center;padding:18px 20px;color:var(--navy);margin-top:30px;font-size:14px;line-height:1.8;background:var(--warm)}
+.world{margin-top:clamp(48px,6vw,84px);border-top:1px solid var(--hair);padding-top:clamp(34px,4vw,56px)}
+.world .split{align-items:center}
+.wlinks{margin-top:6px}
+.wlinks a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair);font-size:13px;letter-spacing:.14em;font-weight:700;color:var(--navy);transition:color .2s,padding .2s}
+.wlinks a:hover{color:var(--gold);padding-left:4px}
+.wlinks a span{color:var(--gold);font-weight:400}
+.world-art{position:relative;z-index:1;background:var(--navy);color:#fff;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;min-height:240px;overflow:hidden}
+.world-art:before{content:'';position:absolute;inset:14px;border:1px solid rgba(231,213,163,.3);pointer-events:none}
+.world-art .wa-kick{font-size:10px;letter-spacing:.3em;color:var(--gold-l);font-weight:600}
+.world-art .wa-quote{font-family:'Noto Serif KR','Playfair Display',serif;font-size:clamp(20px,2.2vw,28px);color:#fff;line-height:1.6;margin:12px 0 0}
+.world-art .wa-quote i{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--gold-l)}
+
+footer{background:var(--navy);color:#94A3B8;text-align:center;padding:30px 20px;font-size:10px;letter-spacing:.2em;line-height:1.9}
+footer b{color:var(--gold-l);font-weight:600}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .artgrid{grid-template-columns:repeat(2,1fr);gap:18px}
+  .streams{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:850px){
+  header{flex-wrap:wrap;gap:8px;padding:10px 5vw}
+  .brand{font-size:24px}
+  nav{order:3;width:100%;overflow:auto;white-space:nowrap;padding:4px 0 2px;gap:20px;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  .navlive{margin-left:auto;padding:8px 12px}
+  .hero{min-height:680px;height:88svh;align-items:flex-end;padding:0 6vw 84px}
+  .hero:after{background:linear-gradient(0deg,rgba(15,23,42,.97),rgba(15,23,42,.62) 46%,rgba(15,23,42,.18) 86%)}
+  .hero-copy{max-width:100%}
+  .hero h1{font-size:clamp(92px,26vw,170px)}
+  .hero-index{display:none}
+  .scroll{left:6vw}
+  section{padding:64px 6vw}
+  .split,.story,.subgrid,.pillrow{grid-template-columns:1fr}
+  .story-art{min-height:0;aspect-ratio:16/9}
+  .story-copy{padding:56px 6vw 66px}
+  .choices{grid-template-columns:1fr 1fr}
+  .timeline{grid-template-columns:1fr 1fr;gap:22px 18px}
+  .benefits{grid-template-columns:1fr 1fr}
+  .frame{padding:0 16px 16px 0}
+  .frame:after{inset:16px 0 0 16px}
+  .facts{grid-template-columns:1fr 1fr;gap:16px 14px}
+  .roleframe{min-height:360px}
+  .streams{grid-template-columns:1fr 1fr}
+  .dlg-head{padding:20px 20px}
+  .dlg-body{padding:20px 20px 24px}
+  .quote{flex-direction:column;gap:4px}
+}
+@media(max-width:520px){
+  .choices{grid-template-columns:1fr 1fr}
+  .choices button{font-size:13px;padding:11px 10px}
+  .streams{grid-template-columns:1fr}
+  .benefits{grid-template-columns:1fr}
+  .faqitem .ans{padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home">EDIT<span>✦</span><em>OFFICIAL WEBSITE</em></a>
+  <nav aria-label="주 메뉴">
+    <a href="#about">ABOUT</a>
+    <a href="#story">STORY</a>
+    <a href="#values">VALUES</a>
+    <a href="#roles">ROLES</a>
+    <a href="#roadmap">ROADMAP</a>
+    <a href="#archive">ARCHIVE</a>
+    <a href="#join">JOIN</a>
+  </nav>
+  <a class="navlive" href="#faq">FAQ ↗</a>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="glow" cx="74%" cy="40%" r="58%">
+          <stop offset="0" stop-color="#B8912E" stop-opacity=".5"/>
+          <stop offset=".5" stop-color="#B8912E" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#0F172A" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="#0F172A"/>
+      <rect width="1440" height="900" fill="url(#glow)"/>
+      <g fill="none" stroke="#B8912E">
+        <circle cx="1080" cy="360" r="170" stroke-opacity=".34"/>
+        <circle cx="1080" cy="360" r="270" stroke-opacity=".24" stroke-dasharray="2 10"/>
+        <circle cx="1080" cy="360" r="400" stroke-opacity=".15"/>
+        <circle cx="1080" cy="360" r="540" stroke-opacity=".09"/>
+      </g>
+      <text x="1080" y="470" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="330" fill="#E7D5A3" opacity=".16">E.</text>
+      <g stroke="#FFFFFF" stroke-opacity=".05">
+        <line x1="240" y1="0" x2="240" y2="900"/>
+        <line x1="480" y1="0" x2="480" y2="900"/>
+        <line x1="720" y1="0" x2="720" y2="900"/>
+        <line x1="960" y1="0" x2="960" y2="900"/>
+        <line x1="1200" y1="0" x2="1200" y2="900"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-copy">
+    <span class="kick">✦ &nbsp;EDIT — OFFICIAL WEBSITE</span>
+    <div class="hero-kicker">CREATOR &amp; ENTERTAINMENT ORGANIZATION</div>
+    <h1>Edit<span>.</span></h1>
+    <p class="tagline">당신의 취향을 수정해드릴<br>편집자들의 모임.</p>
+    <p class="sub">The editors who will refine your taste.<br>서로 다른 취향과 개성이 모여 하나의 콘텐츠가 됩니다.</p>
+    <div class="date">2026 <i>·</i> 2027</div>
+    <div class="count" id="count">SINCE 11 · 10</div>
+    <a class="cta" href="#about">EDIT 알아보기 <span>↗</span></a>
+  </div>
+  <div class="hero-index">01 — 08 &nbsp; / &nbsp; THE EDIT</div>
+  <a class="scroll" href="#about">SCROLL TO EXPLORE ↓</a>
+</section>
+
+<!-- ============ 01 ABOUT ============ -->
+<section class="about" id="about">
+  <div class="split">
+    <div class="frame reveal">
+      <div class="monogram">
+        <span class="mg-mark">✦ &nbsp;✦ &nbsp;✦</span>
+        <span class="mg-word">EDIT</span>
+        <span class="mg-rule"></span>
+        <span class="mg-sub">OFFICIAL · EST. 11.10</span>
+        <span class="mg-slogan">당신의 취향을 수정해드릴<br>편집자들의 모임</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="kick">01 / MEET EDIT</span>
+      <h2>Hello,<br>we're <i>EDIT.</i></h2>
+      <p class="lead">당신의 하루에 작은 취향을 더하는 편집자들의 모임.<br>서로 다른 취향과 개성을 가진 창작자들이 모여 하나의 콘텐츠를 만들어갑니다.</p>
+      <div class="facts">
+        <div><small>NAME</small><b>EDIT</b></div>
+        <div><small>EST.</small><b>11 · 10</b></div>
+        <div><small>FOUNDER</small><b>극야</b></div>
+        <div><small>FIELDS</small><b>오디오 · 라이브 · YouTube · 숏폼</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subgrid">
+    <div class="reveal">
+      <span class="kick">BRAND IDENTITY</span>
+      <table class="spec">
+        <tbody>
+          <tr><td>브랜드 이미지</td><td>다채로운 색상과 개성</td></tr>
+          <tr><td>디자인</td><td>현대적이고 세련된 스타일</td></tr>
+          <tr><td>분위기</td><td>전문적이면서 자유로운 창작</td></tr>
+          <tr><td>지향점</td><td>엔터테인먼트 기업</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:14px">EDIT은 단순한 방송팀이나 팬클럽이 아닌, 독립 크리에이터·엔터테인먼트 조직입니다.</p>
+    </div>
+    <div class="reveal">
+      <span class="kick">ROLES</span>
+      <div class="rolecard" style="margin-top:12px">
+        <span class="kick">FOUNDER · DIRECTOR</span>
+        <div class="name">극야</div>
+        <b>창립자 · 총괄 책임자</b>
+        <p>방송 진행과 콘텐츠 기획, 조직 운영을 총괄하는 개인 활동명이자 리더입니다. 자연스럽고 편안한 대화 중심의 진행을 지향합니다.</p>
+      </div>
+      <div class="rolecard soft">
+        <span class="kick">ORGANIZATION · BRAND</span>
+        <div class="name en">EDIT</div>
+        <b>독립 크리에이터·엔터테인먼트 조직</b>
+        <p>방송·YouTube·콘텐츠·창작자 협업이 이루어지는 조직 브랜드입니다. 극야 개인의 방송 활동과 EDIT의 조직 활동은 구분됩니다.</p>
+      </div>
+      <div class="note"><b>NOTE</b>EDIT의 모든 구성원이 극야 개인의 방송에 소속된 것은 아니며, 각 창작자의 개성과 개인 활동을 존중합니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 STORY ============ -->
+<section class="story" id="story">
+  <div class="story-art" aria-hidden="true">
+    <svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sa" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#16223E"/><stop offset="1" stop-color="#0C1426"/>
+        </linearGradient>
+        <radialGradient id="sg" cx="22%" cy="74%" r="70%">
+          <stop offset="0" stop-color="#B8912E" stop-opacity=".4"/><stop offset="1" stop-color="#B8912E" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="800" height="900" fill="url(#sa)"/>
+      <rect width="800" height="900" fill="url(#sg)"/>
+      <g fill="none" stroke="#E7D5A3">
+        <circle cx="40" cy="880" r="230" stroke-opacity=".22"/>
+        <circle cx="40" cy="880" r="360" stroke-opacity=".14"/>
+        <circle cx="40" cy="880" r="500" stroke-opacity=".09"/>
+        <circle cx="40" cy="880" r="640" stroke-opacity=".06"/>
+      </g>
+      <g fill="#B8912E">
+        <rect x="70"  y="420" width="7" height="60"  rx="3.5" opacity=".45"/>
+        <rect x="94"  y="392" width="7" height="116" rx="3.5" opacity=".6"/>
+        <rect x="118" y="356" width="7" height="188" rx="3.5" opacity=".75"/>
+        <rect x="142" y="318" width="7" height="264" rx="3.5" opacity=".9"/>
+        <rect x="166" y="380" width="7" height="140" rx="3.5" opacity=".55"/>
+        <rect x="190" y="340" width="7" height="220" rx="3.5" opacity=".8"/>
+        <rect x="214" y="296" width="7" height="308" rx="3.5" opacity=".55"/>
+        <rect x="238" y="360" width="7" height="180" rx="3.5" opacity=".4"/>
+        <rect x="262" y="330" width="7" height="240" rx="3.5" opacity=".6"/>
+        <rect x="286" y="384" width="7" height="132" rx="3.5" opacity=".4"/>
+        <rect x="310" y="344" width="7" height="212" rx="3.5" opacity=".65"/>
+        <rect x="334" y="398" width="7" height="104" rx="3.5" opacity=".35"/>
+        <rect x="358" y="370" width="7" height="160" rx="3.5" opacity=".5"/>
+        <rect x="382" y="410" width="7" height="80"  rx="3.5" opacity=".3"/>
+      </g>
+      <line x1="50" y1="450" x2="410" y2="450" stroke="#E7D5A3" stroke-opacity=".35"/>
+      <g fill="none" stroke="#E7D5A3" stroke-opacity=".5">
+        <rect x="470" y="388" width="118" height="124"/>
+        <rect x="604" y="388" width="118" height="124"/>
+        <rect x="738" y="388" width="118" height="124"/>
+        <path d="M540 388v124M674 388v124M808 388v124" stroke-opacity=".25"/>
+        <circle cx="529" cy="450" r="9" fill="#B8912E" stroke="none"/>
+        <circle cx="663" cy="450" r="9" fill="#B8912E" stroke="none"/>
+        <circle cx="797" cy="450" r="9" fill="#B8912E" stroke="none"/>
+      </g>
+      <text x="70" y="560" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="30" fill="#E7D5A3" opacity=".85">from voice — to frame.</text>
+      <text x="70" y="620" font-family="Pretendard, sans-serif" font-size="11" letter-spacing="4" fill="#94A3B8">EDIT · MULTI PLATFORM</text>
+    </svg>
+  </div>
+  <div class="story-copy reveal">
+    <span class="kick">02 / THE WORLD OF EDIT</span>
+    <h2>Beyond<br><i>the airwaves.</i></h2>
+    <p>오디오·라이브 방송에서 출발해 YouTube·숏폼·멀티 플랫폼 콘텐츠로 확장합니다. 특정 플랫폼에 종속되지 않는 독자 브랜드를 향해 단계적으로 나아갑니다.</p>
+    <div class="pillrow">
+      <div class="pill2"><b>멀티 플랫폼</b><small>라이브·오디오·영상을 아우르는 유통 구조</small></div>
+      <div class="pill2"><b>포맷 확장</b><small>토크·초대석·합동 프로젝트·숏폼</small></div>
+      <div class="pill2"><b>브랜드 독립성</b><small>플랫폼이 아닌 EDIT 이름으로 축적</small></div>
+    </div>
+    <a class="cta" href="#values">우리의 가치 ↗</a>
+  </div>
+</section>
+
+<!-- ============ 03 VALUES ============ -->
+<section class="values" id="values">
+  <span class="kick reveal">03 / CORE VALUES</span>
+  <h2 class="reveal">Four little <i>beliefs.</i></h2>
+  <p class="lead reveal">서로 다른 취향과 색을 인정하는 팀 문화에서 시작합니다. 카드를 눌러 자세히 살펴보세요.</p>
+  <div class="artgrid reveal">
+    <button class="cardbtn" type="button" data-kind="value" data-idx="0">
+      <span class="card-art v1"><span class="art-no">01</span><span class="art-word">Respect.</span><span class="art-tag">RESPECT</span></span>
+      <small>01 / RESPECT</small><p>개성 존중</p><span class="more">눌러서 보기 ↗</span>
+    </button>
+    <button class="cardbtn" type="button" data-kind="value" data-idx="1">
+      <span class="card-art v2"><span class="art-no">02</span><span class="art-word">Together.</span><span class="art-tag">COLLABORATION</span></span>
+      <small>02 / COLLABORATION</small><p>협업 창작</p><span class="more">눌러서 보기 ↗</span>
+    </button>
+    <button class="cardbtn" type="button" data-kind="value" data-idx="2">
+      <span class="card-art v3"><span class="art-no">03</span><span class="art-word">Refine.</span><span class="art-tag">MODERN &amp; REFINED</span></span>
+      <small>03 / MODERN &amp; REFINED</small><p>현대적 세련</p><span class="more">눌러서 보기 ↗</span>
+    </button>
+    <button class="cardbtn" type="button" data-kind="value" data-idx="3">
+      <span class="card-art v4"><span class="art-no">04</span><span class="art-word">Freedom.</span><span class="art-tag">FREEDOM &amp; RESPONSIBILITY</span></span>
+      <small>04 / FREEDOM &amp; RESPONSIBILITY</small><p>자유와 책임</p><span class="more">눌러서 보기 ↗</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ 04 ROLES ============ -->
+<section class="roles" id="roles">
+  <div class="split">
+    <div class="frame reveal">
+      <div class="roleframe" aria-live="polite">
+        <div class="rp-top">
+          <div><div class="rp-no" id="rpNo">01</div><div class="rp-en" id="rpEn">BROADCAST</div></div>
+          <span class="kick" style="color:var(--gold-l)">OPEN ROLE</span>
+        </div>
+        <div>
+          <h3 class="rp-title" id="rpTitle">방송 진행 DJ·BJ</h3>
+          <p class="rp-lead" id="rpLead">라이브·토크·초대석을 진행합니다.</p>
+          <p class="rp-desc" id="rpDesc">자연스럽고 편안한 대화 중심의 진행을 지향합니다.</p>
+          <ul class="rp-list" id="rpList">
+            <li>라이브 방송 진행</li>
+            <li>토크 · 초대석 포맷 운영</li>
+            <li>합동 프로젝트 교차 출연</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="kick">04 / OPEN ROLES</span>
+      <h2>Four ways<br><i>to edit.</i></h2>
+      <p class="lead">오늘은 어떤 역할로 함께해볼까요?<br>직책이 아닌 역할(기능) 중심으로 유연하게 운영합니다.</p>
+      <div class="choices" role="group" aria-label="모집 분야 선택">
+        <button class="active" type="button" data-role="0"><small>01</small>방송 진행 DJ·BJ</button>
+        <button type="button" data-role="1"><small>02</small>콘텐츠 기획</button>
+        <button type="button" data-role="2"><small>03</small>소통 · 커뮤니티</button>
+        <button type="button" data-role="3"><small>04</small>기술지원</button>
+      </div>
+      <p class="role-note">조직 방향은 <b>총괄 디렉팅</b>, 일정과 실무는 <b>부총괄·운영</b>이 맡습니다. 각 기능은 프로젝트 단위로 협업합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 ROADMAP ============ -->
+<section class="roadmap" id="roadmap">
+  <span class="kick reveal">05 / GROWTH ROADMAP</span>
+  <h2 class="reveal">Four <i>phases.</i></h2>
+  <p class="lead reveal">오디오·라이브 방송에서 출발해 단계적으로 확장합니다.</p>
+  <div class="timeline reveal">
+    <div class="phase">
+      <div class="ph">PHASE 1</div><div class="dot">1</div>
+      <b>기반 구축</b><p>핵심 포맷을 정립하고 역할별 협업 체계를 구축합니다.</p>
+    </div>
+    <div class="phase">
+      <div class="ph">PHASE 2</div><div class="dot">2</div>
+      <b>콘텐츠·채널 확장</b><p>YouTube·숏폼·클립으로 채널과 유통을 넓힙니다.</p>
+    </div>
+    <div class="phase">
+      <div class="ph">PHASE 3</div><div class="dot">3</div>
+      <b>브랜드·수익 다각화</b><p>스폰서십·굿즈·합동 이벤트·브랜드 협업을 단계별로 협의합니다.</p>
+    </div>
+    <div class="phase">
+      <div class="ph">PHASE 4</div><div class="dot">4</div>
+      <b>독자 IP·정규 라인업</b><p>정규 시리즈와 독자 포맷 IP, 상시 라인업을 운영합니다.</p>
+    </div>
+  </div>
+  <div class="quote reveal">
+    <span class="kick">성장의 우선순위</span>
+    <b>콘텐츠의 질 · 창작자의 자율성 · 지속 가능한 구조</b>
+  </div>
+</section>
+
+<!-- ============ 06 ARCHIVE ============ -->
+<section class="archive" id="archive">
+  <span class="kick reveal">06 / CONTENT ARCHIVE</span>
+  <h2 class="reveal">Our little <i>lineup.</i></h2>
+  <p class="lead reveal">토크·초대석부터 합동 프로젝트까지, EDIT이 만드는 콘텐츠입니다. 카드를 눌러 자세히 살펴보세요.</p>
+  <div class="artgrid reveal">
+    <button class="cardbtn" type="button" data-kind="archive" data-idx="0">
+      <span class="card-art v2"><span class="art-no">01</span><span class="art-word">Talk.</span><span class="art-tag">TALK · GUEST</span></span>
+      <small>01 / TALK · GUEST</small><p>토크 · 초대석 포맷</p><span class="more">눌러서 보기 ↗</span>
+    </button>
+    <button class="cardbtn" type="button" data-kind="archive" data-idx="1">
+      <span class="card-art v1"><span class="art-no">02</span><span class="art-word">Together.</span><span class="art-tag">COLLAB PROJECT</span></span>
+      <small>02 / COLLAB PROJECT</small><p>합동 프로젝트</p><span class="more">눌러서 보기 ↗</span>
+    </button>
+    <button class="cardbtn" type="button" data-kind="archive" data-idx="2">
+      <span class="card-art v4"><span class="art-no">03</span><span class="art-word">Series.</span><span class="art-tag">AUDIO · VIDEO</span></span>
+      <small>03 / AUDIO · VIDEO</small><p>오디오 · 영상 시리즈</p><span class="more">눌러서 보기 ↗</span>
+    </button>
+    <button class="cardbtn" type="button" data-kind="archive" data-idx="3">
+      <span class="card-art v3"><span class="art-no">04</span><span class="art-word">We are EDIT.</span><span class="art-tag">ANNIVERSARY</span></span>
+      <small>04 / ANNIVERSARY</small><p>창립 기념 콘텐츠</p><span class="more">눌러서 보기 ↗</span>
+    </button>
+  </div>
+
+  <div class="revenue reveal">
+    <span class="kick">REVENUE &amp; GROWTH MODEL</span>
+    <h3>Five <i>streams.</i></h3>
+    <div class="streams">
+      <div class="stream"><b>콘텐츠 광고</b><small>영상 · 오디오</small></div>
+      <div class="stream"><b>스폰서십</b><small>시리즈 협찬</small></div>
+      <div class="stream"><b>굿즈</b><small>브랜드 상품</small></div>
+      <div class="stream"><b>합동 이벤트</b><small>공동 기획</small></div>
+      <div class="stream"><b>브랜드 협업</b><small>제휴 콘텐츠</small></div>
+    </div>
+    <ul class="rules">
+      <li>모든 수익 모델은 콘텐츠가 쌓이는 순서에 맞춰 추후 단계별 적용 및 협의로 정합니다.</li>
+      <li>매출 규모·비중·시점 등은 미확정이며, 추정 수치를 기재하지 않습니다.</li>
+      <li>사업자 등록·법인 형태·계약 구조 등은 추후 협의 사항으로 남겨 둡니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 07 JOIN ============ -->
+<section class="join" id="join">
+  <div class="split">
+    <div class="reveal">
+      <span class="kick">07 / JOIN EDIT</span>
+      <h2>A little guide<br><i>for you.</i></h2>
+      <p style="font-weight:700;color:var(--navy);font-size:17px;margin-bottom:6px">DJ · BJ 가입 제안</p>
+      <p class="lead">함께 콘텐츠를 만들 창작자를 기다립니다. 혼자 고민하던 기획과 제작을 나누고, 함께 완성도를 높여보세요.</p>
+      <div class="benefits">
+        <div class="benefit"><div class="no">01</div><b>공동 제작</b><p>기획·구성의 부담을 나누고, 함께 완성도를 높입니다.</p></div>
+        <div class="benefit"><div class="no">02</div><b>수익 증대 컨설팅</b><p>채널 방향성과 콘텐츠 구성, 수익화 전략을 함께 점검하고 성장 방안을 제안합니다.</p></div>
+        <div class="benefit"><div class="no">03</div><b>상호 성장</b><p>합동 콘텐츠와 교차 출연으로 서로의 노출을 넓힙니다.</p></div>
+        <div class="benefit"><div class="no">04</div><b>자율성 존중</b><p>개인 방송과 개성은 그대로, 가능한 만큼 유연하게 참여합니다.</p></div>
+      </div>
+    </div>
+
+    <div class="gift-card reveal">
+      <div class="gift-art" aria-hidden="true">
+        <span class="ga-mark">✦ &nbsp;OFFICIAL PROPOSAL&nbsp; ✦</span>
+        <span class="ga-word">EDIT</span>
+        <span class="ga-sub">BRAND IDENTITY · BUSINESS PLAN · JOIN PROPOSAL</span>
+      </div>
+      <span class="kick">2026 – 2027 · OFFICIAL PROPOSAL</span>
+      <h3>EDIT 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</h3>
+      <p class="small">Brand Identity · Business Plan · Join Proposal</p>
+      <p class="small">PDF 8 pages · 무료 열람</p>
+      <div class="gift-buttons">
+        <a class="cta" href="./EDIT_Official_Proposal_2026.pdf" download>제안서 PDF 다운로드 ↓</a>
+        <a class="cta" href="./proposal.html" target="_blank" rel="noopener">제안서 전체 보기 ↗</a>
+      </div>
+      <p class="gift-note">대외 배포용 공식 안내서 · 2026–2027</p>
+      <details>
+        <summary>4단계 합류 절차</summary>
+        <ol>
+          <li><b>01 지원 / 문의</b> — 관심 분야와 활동 이력을 간단히 전달합니다.</li>
+          <li><b>02 캐주얼 인터뷰</b> — 서로의 방향과 취향을 편하게 확인합니다.</li>
+          <li><b>03 역할·조건 협의 및 온보딩</b> — 역할·조건·수익 기준을 문서로 합의합니다.</li>
+          <li><b>04 첫 프로젝트 합류</b> — 합동 콘텐츠나 소규모 프로젝트로 시작합니다.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>지원 안내 체크리스트</summary>
+        <ul>
+          <li>활동명(닉네임)과 주로 다루는 분야</li>
+          <li>주당 활동 가능 시간대와 희망 역할</li>
+          <li>개인 방송·다른 활동 병행 여부</li>
+          <li>방송·영상·디자인 포트폴리오 링크 (있을 경우)</li>
+          <li>활용 가능한 툴 또는 지원 희망 분야</li>
+          <li>궁금한 점 또는 제안하고 싶은 기획</li>
+        </ul>
+      </details>
+      <details>
+        <summary>협업 조건 및 운영 원칙</summary>
+        <ol>
+          <li><b>개별 활동의 자율성 존중</b> — EDIT 활동과 개인 방송·다른 플랫폼 활동은 병행할 수 있으며, 일정은 서로 협의해 조율합니다.</li>
+          <li><b>사전 합의 후 확정</b> — 수익 배분·저작권·권리 기준은 활동 전 사전 합의서와 협의로 명확히 정합니다.</li>
+          <li><b>비속·강압적 계약 없음</b> — 일방적 의무나 강제 독점 조건을 두지 않으며, 동의하지 않은 조건은 요구하지 않습니다.</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+
+  <div class="tablewrap reveal">
+    <span class="kick">WHY EDIT</span>
+    <h3>혼자 방송할 때, <i>EDIT와 함께할 때.</i></h3>
+    <table class="compare">
+      <thead><tr><th style="width:20%">구분</th><th style="width:38%">혼자 방송할 때</th><th>EDIT와 함께할 때</th></tr></thead>
+      <tbody>
+        <tr><td>기획 부담</td><td>모든 기획을 혼자 고민</td><td>기획·포맷을 함께 나누는 공동 설계</td></tr>
+        <tr><td>제작·기술지원</td><td>장비·믹싱·디자인을 직접 해결</td><td>믹싱·일러스트·편집 기술지원 협업</td></tr>
+        <tr><td>합동 노출</td><td>단독 방송에 머무름</td><td>합동 프로젝트·교차 출연으로 노출 확대</td></tr>
+        <tr><td>브랜드 신뢰도</td><td>개인 브랜드에만 의존</td><td>조직 브랜드와 개인 브랜드의 시너지</td></tr>
+        <tr><td>장기 커리어 확장</td><td>활동 범위 확장에 한계</td><td>방송·영상·기획·기술로 역할 확장</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 08 FAQ ============ -->
+<section class="faq" id="faq">
+  <span class="kick reveal">08 / FAQ &amp; OUR WORLD</span>
+  <h2 class="reveal">Good to <i>know.</i></h2>
+  <p class="lead reveal">자주 묻는 질문을 모았습니다. 질문을 눌러 답변을 확인하세요.</p>
+
+  <div class="faqlist reveal">
+    <details class="faqitem">
+      <summary><span class="qbadge">Q</span>1. 개인 방송을 계속해도 되나요?</summary>
+      <div class="ans">네. 개별 활동의 자율성을 존중하며, EDIT 활동과 개인 방송·다른 플랫폼 활동을 병행할 수 있습니다.</div>
+    </details>
+    <details class="faqitem">
+      <summary><span class="qbadge">Q</span>2. 특정 플랫폼 전용인가요?</summary>
+      <div class="ans">아닙니다. 오디오·라이브 방송을 기반으로 YouTube·숏폼 등 멀티 플랫폼 콘텐츠를 지향합니다.</div>
+    </details>
+    <details class="faqitem">
+      <summary><span class="qbadge">Q</span>3. 편집·기술지원은 어디까지 받을 수 있나요?</summary>
+      <div class="ans">믹싱·일러스트·영상 편집 등 기술지원 파트와 프로젝트 단위로 협업하며, 지원 범위는 협의로 정합니다.</div>
+    </details>
+    <details class="faqitem">
+      <summary><span class="qbadge">Q</span>4. 활동 강도나 의무가 정해져 있나요?</summary>
+      <div class="ans">고정된 의무나 최소 할당을 두지 않으며, 참여 가능한 일정과 역할에 맞춰 협의합니다.</div>
+    </details>
+    <details class="faqitem">
+      <summary><span class="qbadge">Q</span>5. 수익 배분·계약(법인) 상태는 어떻게 되나요?</summary>
+      <div class="ans">수익 배분·저작권·권리 기준은 사전 합의서와 협의로 확정합니다. 매출 규모·법인 형태 등은 추후 단계별 협의 사항입니다.</div>
+    </details>
+    <details class="faqitem">
+      <summary><span class="qbadge">Q</span>6. 탈퇴·휴식은 자유롭나요?</summary>
+      <div class="ans">휴식과 탈퇴는 언제든 요청할 수 있으며, 진행 중인 프로젝트의 마무리 범위만 서로 조율합니다.</div>
+    </details>
+  </div>
+
+  <div class="notice reveal">본 문서는 EDIT 대외 안내용 공식 제안서이며,<br>세부 계약·수익 배분·일정은 개별 협의 후 확정됩니다.</div>
+
+  <div class="world reveal">
+    <div class="split">
+      <div>
+        <span class="kick">OUR LITTLE WORLD</span>
+        <h2 style="font-size:clamp(38px,5vw,80px)">See you again, <i>creator.</i></h2>
+        <p class="lead">EDIT의 이야기는 계속됩니다.</p>
+        <div class="wlinks">
+          <a href="./EDIT_Official_Proposal_2026.pdf" download>공식 제안서 PDF <span>↓</span></a>
+          <a href="#join">가입 안내 <span>↗</span></a>
+          <a href="#about">브랜드 소개 <span>↗</span></a>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="world-art">
+          <span class="wa-kick">EDIT — SINCE 11.10</span>
+          <p class="wa-quote">“<i>Different tastes,</i><br>one edit.”</p>
+          <p class="wa-quote" style="font-size:15px;color:#B6C2D6;margin-top:10px">개성을 편집해 하나의 콘텐츠로.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2026 <b>EDIT</b> · CREATOR &amp; ENTERTAINMENT ORGANIZATION · 당신의 취향을 수정해드릴 편집자들의 모임
+</footer>
+
+<!-- lightbox dialog -->
+<dialog id="light" aria-label="상세 보기">
+  <div class="dlg-head">
+    <div><span class="kick" id="dlgKick">EDIT</span><h3 id="dlgTitle">—</h3></div>
+    <button class="dlg-close" type="button" aria-label="닫기" id="dlgClose">✕</button>
+  </div>
+  <div class="dlg-body">
+    <p id="dlgDesc"></p>
+    <p id="dlgExtra" style="color:var(--muted);font-size:14px"></p>
+    <p class="dlg-note" id="dlgNote"></p>
+  </div>
+</dialog>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* hero counter — days since founding day 11.10 */
+(function(){
+  var el = document.getElementById('count');
+  var start = Date.parse('2026-11-10T00:00:00+09:00');
+  function tick(){
+    var t = Date.now() - start;
+    if (t < 0) { t = 0; }
+    var d = Math.floor(t/86400000), h = Math.floor(t/3600000%24), m = Math.floor(t/60000%60);
+    el.textContent = 'SINCE 11 · 10 — ' + d + ' DAYS · ' + h + ' H · ' + m + ' M';
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* reveal on scroll */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in');}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+/* card dialogs */
+(function(){
+  var DATA = {
+    value:[
+      {kick:'VALUE 01 / RESPECT', title:'개성 <i>존중</i>', desc:'서로 다른 취향과 색을 인정하는 팀 문화입니다.', extra:'EDIT은 각자의 개성을 지우지 않습니다. 서로 다른 취향과 색이 모이기에 하나의 콘텐츠가 더 다채로워집니다.', note:'BRAND IDENTITY — 브랜드 이미지: 다채로운 색상과 개성'},
+      {kick:'VALUE 02 / COLLABORATION', title:'협업 <i>창작</i>', desc:'기획·진행·소통·기술이 맞물리는 공동 제작입니다.', extra:'역할은 기능을 중심으로 유연하게 나뉘고, 각 기능은 프로젝트 단위로 협업합니다.', note:'BRAND IDENTITY — 분위기: 전문적이면서 자유로운 창작'},
+      {kick:'VALUE 03 / MODERN & REFINED', title:'현대적 <i>세련</i>', desc:'과장 없이 정돈된 브랜드 경험을 지향합니다.', extra:'화려함보다 일관된 태도와 완성도로 신뢰를 쌓습니다. 디자인은 현대적이고 세련된 스타일을 지향합니다.', note:'BRAND IDENTITY — 디자인: 현대적이고 세련된 스타일'},
+      {kick:'VALUE 04 / FREEDOM & RESPONSIBILITY', title:'자유와 <i>책임</i>', desc:'전문성을 바탕으로 자유롭게 시도합니다.', extra:'개인 방송과 다른 활동을 병행할 수 있으며, 일정과 조건은 서로 협의해 정합니다.', note:'BRAND IDENTITY — 지향점: 엔터테인먼트 기업'}
+    ],
+    archive:[
+      {kick:'01 / TALK · GUEST', title:'토크 · <i>초대석</i> 포맷', desc:'게스트를 초대해 자연스러운 대화와 미니 게임으로 풀어가는 토크 포맷입니다.', extra:'편안한 대화 중심의 진행으로 누구나 부담 없이 함께할 수 있습니다.', note:'CONTENT ARCHIVE — 01'},
+      {kick:'02 / COLLAB PROJECT', title:'합동 <i>프로젝트</i>', desc:'여러 창작자가 한 주제로 모여 만드는 공동 콘텐츠와 릴레이 이벤트입니다.', extra:'합동 콘텐츠와 교차 출연으로 서로의 노출을 넓힙니다.', note:'CONTENT ARCHIVE — 02'},
+      {kick:'03 / AUDIO · VIDEO', title:'오디오 · 영상 <i>시리즈</i>', desc:'라이브 방송을 넘어 다시 보고 들을 수 있는 시리즈형 콘텐츠입니다.', extra:'오디오와 영상을 아우르는 멀티 플랫폼 유통 구조를 지향합니다.', note:'CONTENT ARCHIVE — 03'},
+      {kick:'04 / ANNIVERSARY', title:'창립 <i>기념 콘텐츠</i>', desc:'11월 10일 창립 기념 ‘We are EDIT.’ 등 브랜드 기념 프로젝트입니다.', extra:'브랜드의 시작을 함께 나누는 기념 프로젝트입니다.', note:'CONTENT ARCHIVE — 04'}
+    ]
+  };
+  var dlg = document.getElementById('light');
+  var k = document.getElementById('dlgKick'), t = document.getElementById('dlgTitle'), d = document.getElementById('dlgDesc'), x = document.getElementById('dlgExtra'), n = document.getElementById('dlgNote');
+  document.querySelectorAll('.cardbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      var item = DATA[b.dataset.kind][+b.dataset.idx];
+      k.textContent = item.kick; t.innerHTML = item.title; d.textContent = item.desc; x.textContent = item.extra; n.textContent = item.note;
+      if (typeof dlg.showModal === 'function') { dlg.showModal(); }
+    });
+  });
+  document.getElementById('dlgClose').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+})();
+
+/* role selector */
+(function(){
+  var ROLES = [
+    {no:'01', en:'BROADCAST', title:'방송 진행 DJ·BJ', lead:'라이브·토크·초대석을 진행합니다.', desc:'자연스럽고 편안한 대화 중심의 진행을 지향합니다.', list:['라이브 방송 진행','토크 · 초대석 포맷 운영','합동 프로젝트 교차 출연']},
+    {no:'02', en:'PLAN', title:'콘텐츠 기획', lead:'포맷·시리즈 기획과 구성', desc:'포맷과 시리즈를 기획하고 콘텐츠의 구성을 맡습니다. 여러 기능과 맞물려 프로젝트 단위로 협업합니다.', list:['정규 시리즈 · 포맷 기획','합동 프로젝트 설계','콘텐츠 구성과 편성']},
+    {no:'03', en:'CARE', title:'소통 · 커뮤니티', lead:'청취자·팬 소통과 운영', desc:'청취자·팬과의 소통과 커뮤니티 운영을 맡습니다. 방송 밖에서도 이어지는 관계를 만듭니다.', list:['청취자 · 팬 소통','커뮤니티 운영','행사 · 이벤트 운영']},
+    {no:'04', en:'CRAFT', title:'기술지원', lead:'믹싱·일러스트·영상 편집', desc:'믹싱·일러스트·영상 편집 등 기술지원 파트로 참여합니다. 지원 범위는 협의로 정합니다.', list:['오디오 믹싱','일러스트 · 디자인','영상 편집']}
+  ];
+  var no = document.getElementById('rpNo'), en = document.getElementById('rpEn'), ti = document.getElementById('rpTitle'),
+      le = document.getElementById('rpLead'), de = document.getElementById('rpDesc'), li = document.getElementById('rpList');
+  var rf = document.querySelector('.roleframe');
+  var btns = document.querySelectorAll('.choices button');
+  function render(i){
+    var r = ROLES[i];
+    no.textContent = r.no; en.textContent = r.en; ti.textContent = r.title; le.textContent = r.lead; de.textContent = r.desc;
+    li.innerHTML = '';
+    r.list.forEach(function(s){ var el = document.createElement('li'); el.textContent = s; li.appendChild(el); });
+    btns.forEach(function(b,j){ b.classList.toggle('active', j === i); });
+    rf.classList.remove('rp-anim'); void rf.offsetWidth; rf.classList.add('rp-anim');
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ render(+b.dataset.role); }); });
+})();
+</script>
+</body>
+</html>
