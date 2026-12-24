@@ -5,695 +5,614 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EDIT — 공식 웹사이트 · 당신의 취향을 수정해드릴 편집자들의 모임</title>
 <meta name="description" content="EDIT은 서로 다른 취향과 개성을 가진 창작자들이 모여 하나의 콘텐츠를 만들어가는 독립 크리에이터·엔터테인먼트 조직입니다. 브랜드 소개, 핵심 가치, 모집 분야, 성장 로드맵, 가입 안내를 한곳에서 만나보세요.">
+<link rel="canonical" href="https://edit-official.vercel.app/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://edit-official.vercel.app/">
 <meta property="og:title" content="EDIT — 공식 웹사이트">
 <meta property="og:description" content="당신의 취향을 수정해드릴 편집자들의 모임. 독립 크리에이터·엔터테인먼트 조직 EDIT의 공식 소개 페이지.">
-<meta name="theme-color" content="#0F172A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-style='italic' fill='%23B8912E'%3EE%3C/text%3E%3C/svg%3E">
+<meta property="og:site_name" content="EDIT">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#05070C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305070C'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-style='italic' fill='%23D4AF37'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,600&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,600;1,900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <style>
 :root{
-  --navy:#0F172A; --navy-2:#17223B; --gold:#B8912E; --gold-l:#E7D5A3;
-  --ink:#0F172A; --body:#374151; --muted:#6B7280; --hair:#E5E7EB;
-  --paper:#FFFFFF; --warm:#FAF8F3; --card:#F8FAFC; --line-d:rgba(255,255,255,.14);
+  --bg:#05070C; --bg2:#080B14; --navy:#0D1629; --navy2:#13203B; --navy3:#0A1222;
+  --gold:#D4AF37; --gold-l:#F0D57A; --gold-d:#9E7D20;
+  --ink:#F3EEE0; --body:#C6CCD9; --muted:#8A94A8;
+  --hair:rgba(212,175,55,.18); --hair2:rgba(255,255,255,.07);
+  --glass:rgba(13,22,41,.55);
+  --ff-d:'Playfair Display','Noto Serif KR',Georgia,serif;
+  --ff-b:'Pretendard','Pretendard Variable','Noto Sans KR',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--body);font:16px/1.8 Pretendard,"Pretendard Variable","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.75 var(--ff-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 img{display:block;max-width:100%}
-em{font-style:normal}
-
-/* ---------- header ---------- */
-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;
-  padding:12px 4vw;background:rgba(255,255,255,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--hair)}
-.brand{font:800 28px/1 'Playfair Display',Georgia,serif;letter-spacing:.15em;white-space:nowrap;color:var(--navy)}
-.brand span{color:var(--gold);font-size:14px;margin-left:2px}
-.brand em{display:block;font:600 9px/1.6 'Pretendard',sans-serif;letter-spacing:.26em;color:var(--muted);margin-top:2px}
-nav{display:flex;gap:clamp(12px,1.9vw,30px);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--navy)}
-nav a{transition:color .2s}
-nav a:hover{color:var(--gold)}
-.navlive{font-size:11px;font-weight:700;letter-spacing:.12em;border:1px solid var(--navy);padding:9px 15px;color:var(--navy);transition:background .2s,color .2s;white-space:nowrap}
-.navlive:hover{background:var(--navy);color:#fff}
-
-/* ---------- shared ---------- */
-section{padding:clamp(64px,8.5vw,136px) 8vw;scroll-margin-top:82px;position:relative}
-.kick{font-size:11px;letter-spacing:.24em;font-weight:700;color:var(--gold);display:block}
-h1,h2,h3{font-family:'Playfair Display','Noto Serif KR',Georgia,serif;color:var(--navy);font-weight:500}
-h2{font-size:clamp(44px,6.6vw,108px);line-height:.95;letter-spacing:-.035em;margin:20px 0 26px}
-h2 i{font-style:italic;font-weight:400;color:var(--gold)}
-p{line-height:1.9;margin:0 0 10px}
-.lead{font-size:clamp(16px,1.35vw,19px);color:var(--body)}
-.cta{display:inline-flex;align-items:center;gap:18px;border:1px solid currentColor;padding:12px 22px;font-size:13px;letter-spacing:.06em;transition:background .2s,color .2s,border-color .2s}
-.cta:hover{background:var(--gold-l);color:var(--navy);border-color:var(--gold-l)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
-
-.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
-.js .reveal.in{opacity:1;transform:none}
-
+::selection{background:var(--gold);color:#05070C}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(60vw 50vw at 78% -10%,rgba(212,175,55,.13),transparent 60%),
+   radial-gradient(50vw 45vw at 8% 30%,rgba(19,32,59,.9),transparent 65%),
+   radial-gradient(45vw 40vw at 90% 85%,rgba(212,175,55,.06),transparent 60%),
+   linear-gradient(180deg,#05070C 0%,#080B14 40%,#05070C 100%)}
+/* ---------- opening ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:#05070C;display:grid;place-items:center;transition:opacity .55s ease,visibility .55s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .mark{font:italic 900 clamp(64px,14vw,150px)/1 var(--ff-d);letter-spacing:.04em;color:var(--gold-l);animation:markIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+#intro .bar{width:160px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0;animation:barIn 1s .15s both}
+@keyframes markIn{0%{opacity:0;letter-spacing:.4em;filter:blur(10px)}100%{opacity:1;letter-spacing:.04em;filter:blur(0)}}
+@keyframes barIn{0%{transform:scaleX(0);opacity:0}100%{transform:scaleX(1);opacity:1}}
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;top:0;height:2px;width:0;z-index:120;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));box-shadow:0 0 14px rgba(212,175,55,.6)}
+header{position:fixed;left:0;right:0;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:14px clamp(18px,4vw,56px);background:linear-gradient(180deg,rgba(5,7,12,.82),rgba(5,7,12,.35));backdrop-filter:blur(16px);border-bottom:1px solid var(--hair2);transition:padding .3s,background .3s}
+header.small{padding-top:9px;padding-bottom:9px;background:rgba(5,7,12,.9)}
+.brand{font:800 24px/1 var(--ff-d);letter-spacing:.18em;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.brand b{font-style:italic;font-weight:900;color:var(--gold-l)}
+.brand em{font:600 8.5px/1 var(--ff-b);letter-spacing:.3em;color:var(--muted);font-style:normal}
+nav{display:flex;gap:clamp(10px,1.6vw,26px);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--body)}
+nav a{position:relative;padding:4px 0;transition:color .2s}
+nav a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .25s}
+nav a:hover{color:var(--gold-l)}nav a:hover:after{width:100%}
+.chip{font-size:11px;font-weight:700;letter-spacing:.12em;border:1px solid var(--hair);padding:9px 14px;color:var(--gold-l);background:rgba(212,175,55,.06);white-space:nowrap;transition:.25s}
+.chip:hover{background:var(--gold);color:#05070C;border-color:var(--gold)}
+/* custom cursor */
+.cur,.cur2{position:fixed;left:0;top:0;z-index:190;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur{width:6px;height:6px;background:var(--gold-l);margin:-3px 0 0 -3px}
+.cur2{width:34px;height:34px;border:1px solid rgba(212,175,55,.55);margin:-17px 0 0 -17px;transition:transform .18s ease,opacity .3s,width .2s,height .2s,margin .2s}
+.cur2.hot{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(212,175,55,.08)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body{cursor:none}} 
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body.cursor-on .cur,body.cursor-on .cur2{opacity:1} a,button,summary{cursor:none}}
+/* ---------- generic ---------- */
+main{position:relative;z-index:2}
+section{padding:clamp(72px,9vw,140px) clamp(18px,6vw,90px);position:relative;scroll-margin-top:70px}
+.kick{font-size:11px;letter-spacing:.28em;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:12px}
+.kick:before{content:"";width:26px;height:1px;background:var(--gold)}
+h1,h2,h3,h4{font-family:var(--ff-d);color:var(--ink);font-weight:500}
+h2{font-size:clamp(40px,6.2vw,96px);line-height:.98;letter-spacing:-.03em;margin:18px 0 22px}
+h2 i{font-style:italic;color:var(--gold-l);font-weight:400}
+.lead{font-size:clamp(15px,1.2vw,18px);color:var(--body);max-width:62ch}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 /* ---------- hero ---------- */
-.hero{height:calc(100svh - 66px);min-height:640px;max-height:1020px;padding:6vw 7vw 96px;display:flex;align-items:center;
-  position:relative;overflow:hidden;isolation:isolate;background:var(--navy);color:#fff}
-.hero-art{position:absolute;inset:0;z-index:-2}
-.hero-art svg{width:100%;height:100%;display:block}
-.hero:after{content:'';position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,rgba(15,23,42,.96),rgba(15,23,42,.72) 42%,rgba(15,23,42,.15) 78%)}
-.hero-copy{max-width:640px;position:relative}
-.hero .kick{color:var(--gold-l)}
-.hero-kicker{font-size:12px;letter-spacing:.44em;margin-top:26px;color:var(--gold-l);font-weight:600}
-.hero h1{font-size:clamp(96px,15vw,216px);font-style:italic;font-weight:500;line-height:.9;letter-spacing:-.04em;margin:6px 0 18px;color:#fff}
-.hero h1 span{color:var(--gold-l);font-style:normal}
-.tagline{font-size:clamp(19px,2.2vw,30px);font-weight:600;line-height:1.5;color:#fff;margin:0 0 10px}
-.hero p.sub{color:#B6C2D6;margin:0}
-.date{font-size:20px;letter-spacing:.22em;margin-top:26px;color:#fff}
-.date i{font-style:normal;color:var(--gold-l)}
-.count{font-size:11px;letter-spacing:.18em;margin:6px 0 22px;color:var(--gold-l)}
-.hero .cta:hover{background:var(--gold-l);color:var(--navy);border-color:var(--gold-l)}
-.hero-index,.scroll{position:absolute;bottom:24px;font-size:10px;letter-spacing:.22em;color:#B6C2D6}
-.hero-index{right:4vw}
-.scroll{left:7vw;transition:color .2s}
-.scroll:hover{color:var(--gold-l)}
-@keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero-copy{animation:arrive .9s ease both}
-
-/* ---------- 01 about ---------- */
-.about{background:#fff}
-.frame{position:relative;padding:0 22px 22px 0}
-.frame:after{content:'';position:absolute;inset:22px 0 0 22px;border:1px solid var(--gold);opacity:.55;z-index:0;pointer-events:none}
-.monogram{position:relative;z-index:1;width:100%;aspect-ratio:4/4.5;background:linear-gradient(150deg,#0F172A 0%,#1B2947 62%,#2B2513 100%);
-  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:hidden}
-.monogram:before{content:'';position:absolute;inset:18px;border:1px solid rgba(231,213,163,.35);pointer-events:none}
-.mg-mark{color:var(--gold-l);font-size:20px;letter-spacing:.4em;margin-bottom:14px}
-.mg-word{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(64px,8.4vw,116px);letter-spacing:.06em;line-height:1}
-.mg-rule{width:56px;height:2px;background:var(--gold);margin:20px 0 16px}
-.mg-sub{font-size:10px;letter-spacing:.32em;color:var(--gold-l);font-weight:600}
-.mg-slogan{margin-top:22px;font-family:'Noto Serif KR','Playfair Display',serif;font-size:clamp(14px,1.25vw,17px);color:#CBD5E1;line-height:1.7}
-.about h2{margin-bottom:18px}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px;border-top:1px solid var(--hair);padding-top:22px;margin-top:26px}
-.facts small{display:block;font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:700}
-.facts b{display:block;font-weight:600;color:var(--navy);margin-top:2px;font-size:15px}
-.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(48px,6vw,84px);border-top:1px solid var(--hair);padding-top:clamp(34px,4vw,56px)}
-.spec{width:100%;border-collapse:collapse;font-size:14.5px}
-.spec td{padding:11px 4px;border-bottom:1px solid var(--hair);vertical-align:top}
-.spec td:first-child{width:34%;font-weight:700;color:var(--navy);letter-spacing:.02em}
-.rolecard{border:1px solid var(--hair);padding:20px 22px;background:#fff;margin-bottom:10px}
-.rolecard.soft{background:var(--card)}
-.rolecard .kick{margin-bottom:6px}
-.rolecard .name{font-size:22px;font-weight:700;color:var(--navy);font-family:'Playfair Display','Noto Serif KR',serif;line-height:1.2}
-.rolecard .name.en{font-weight:900;font-style:italic}
-.rolecard b{display:block;color:var(--navy);font-size:14px;margin-top:2px}
-.rolecard p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
-.note{border-left:3px solid var(--gold);background:var(--warm);padding:14px 18px;font-size:13.5px;color:var(--body);margin-top:12px}
-.note b{color:var(--navy);letter-spacing:.12em;font-size:11px;margin-right:10px}
-
-/* ---------- 02 story ---------- */
-.story{padding:0;display:grid;grid-template-columns:1.08fr 1fr;background:var(--navy);color:#fff;align-items:stretch}
-.story-art{position:relative;min-height:520px;overflow:hidden;background:#101A30}
-.story-art svg{position:absolute;inset:0;width:100%;height:100%}
-.story-copy{padding:clamp(56px,7vw,124px) 6vw;display:flex;flex-direction:column;justify-content:center}
-.story .kick{color:var(--gold-l)}
-.story h2{color:#fff;font-size:clamp(44px,5.6vw,96px)}
-.story h2 i{color:var(--gold-l)}
-.story p{color:#B6C2D6}
-.story .cta{color:#fff;align-self:flex-start;margin-top:14px}
-.story .cta:hover{background:var(--gold-l);color:var(--navy);border-color:var(--gold-l)}
-.pillrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 26px}
-.pill2{border:1px solid var(--line-d);padding:12px 14px;background:rgba(255,255,255,.03)}
-.pill2 b{display:block;color:#fff;font-size:13.5px}
-.pill2 small{color:#94A3B8;font-size:11.5px;line-height:1.6;display:block;margin-top:2px}
-
-/* ---------- 03 values / 06 archive ---------- */
-.values{background:var(--warm)}
-.values .lead,.archive .lead{margin-bottom:42px}
-.artgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.cardbtn{border:0;background:none;padding:0;text-align:left;min-width:0;display:block;width:100%}
-.card-art{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:#fff;transition:transform .3s ease,filter .3s ease}
-.card-art.v1{background:linear-gradient(155deg,#0F172A,#1C2946)}
-.card-art.v2{background:linear-gradient(155deg,#17223B,#0F172A)}
-.card-art.v3{background:linear-gradient(155deg,#0F172A 52%,#2B2412)}
-.card-art.v4{background:linear-gradient(155deg,#1B2748,#33405E)}
-.card-art:after{content:'';position:absolute;inset:12px;border:1px solid rgba(231,213,163,.28);pointer-events:none}
-.card-art .art-no{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(34px,3.4vw,54px);line-height:1;color:var(--gold-l)}
-.card-art .art-word{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(24px,2.4vw,38px);line-height:1.05;letter-spacing:-.02em;margin-top:auto}
-.card-art .art-tag{font-size:9.5px;letter-spacing:.26em;color:var(--gold-l);font-weight:600;margin-top:8px}
-.cardbtn:hover .card-art{transform:translateY(-5px);filter:brightness(1.1)}
-.cardbtn small{display:block;margin-top:14px;font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:700}
-.cardbtn p{margin:4px 0 0;font-weight:600;color:var(--navy);line-height:1.5}
-.cardbtn .more{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.08em;color:var(--muted)}
-
-/* ---------- lightbox dialog ---------- */
-dialog{border:0;padding:0;background:var(--paper);max-width:min(600px,92vw);width:100%;color:var(--body)}
-dialog::backdrop{background:rgba(15,23,42,.76)}
-.dlg-head{background:var(--navy);color:#fff;padding:26px 30px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative}
-.dlg-head .kick{color:var(--gold-l)}
-.dlg-head h3{margin:6px 0 0;font-size:clamp(26px,4vw,36px);color:#fff;line-height:1.1}
-.dlg-head h3 i{font-style:italic;color:var(--gold-l)}
-.dlg-close{border:0;background:none;color:#fff;font-size:22px;line-height:1;padding:4px 6px;opacity:.85}
-.dlg-close:hover{opacity:1;color:var(--gold-l)}
-.dlg-body{padding:24px 30px 30px}
-.dlg-body p{margin:0 0 12px;font-size:15px}
-.dlg-body .dlg-note{font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:18px 0 0}
-
-/* ---------- 04 roles ---------- */
-.roles{background:#F2F4F8}
-.roleframe{position:relative;z-index:1;background:var(--navy);color:#fff;min-height:430px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(26px,3.4vw,44px);overflow:hidden}
-.roleframe:before{content:'';position:absolute;inset:14px;border:1px solid rgba(231,213,163,.3);pointer-events:none}
-.rp-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
-.rp-no{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(54px,6vw,88px);line-height:.9;color:var(--gold-l);transition:opacity .3s}
-.rp-en{font-size:10px;letter-spacing:.3em;color:var(--gold-l);font-weight:600;margin-top:8px}
-.rp-title{font-family:'Playfair Display','Noto Serif KR',serif;font-size:clamp(26px,3.4vw,40px);font-weight:500;margin:22px 0 8px;line-height:1.15;color:#fff}
-.rp-lead{color:#fff;font-size:15px;margin:0 0 2px}
-.rp-desc{color:#B6C2D6;font-size:14px;margin:0 0 16px}
-.rp-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.rp-list li{position:relative;padding-left:16px;font-size:13.5px;color:#E2E8F0}
-.rp-list li:before{content:'';position:absolute;left:0;top:9px;width:6px;height:1.5px;background:var(--gold)}
-.rp-anim{animation:arrive .45s ease both}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.choices button{border:1px solid #C9D0DC;background:transparent;text-align:left;padding:13px 14px;font-size:14px;color:var(--navy);transition:background .2s,color .2s,border-color .2s}
-.choices button:hover{border-color:var(--navy)}
-.choices button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.choices button small{display:block;font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}
-.choices button.active small{color:var(--gold-l)}
-.role-note{font-size:12.5px;color:var(--muted);margin-top:16px;border-top:1px solid #D8DEE8;padding-top:14px}
-
-/* ---------- 05 roadmap ---------- */
-.roadmap{background:var(--navy);color:#fff}
-.roadmap .kick{color:var(--gold-l)}
-.roadmap h2{color:#fff}
-.roadmap h2 i{color:var(--gold-l)}
-.roadmap .lead{color:#B6C2D6}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px);margin-top:10px}
-.phase{border-top:1px solid var(--line-d);padding-top:20px}
-.phase .ph{font-size:10px;letter-spacing:.26em;color:var(--gold-l);font-weight:700}
-.phase .dot{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-l);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:17px;margin:14px 0}
-.phase b{display:block;color:#fff;font-size:16.5px;line-height:1.4}
-.phase p{color:#94A3B8;font-size:13.5px;margin:8px 0 0}
-.quote{border-left:3px solid var(--gold);background:rgba(255,255,255,.05);padding:18px 24px;margin-top:clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
-.quote .kick{margin:0}
-.quote b{color:#fff;font-size:clamp(17px,1.7vw,22px);font-weight:600;letter-spacing:-.01em}
-
-/* ---------- 06 archive ---------- */
-.archive{background:#fff}
-.revenue{margin-top:clamp(44px,5vw,72px);border-top:1px solid var(--hair);padding-top:clamp(30px,3.4vw,48px)}
-.revenue h3{font-size:clamp(24px,2.6vw,34px);margin:10px 0 20px;line-height:1.15}
-.revenue h3 i{font-style:italic;color:var(--gold)}
-.streams{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.stream{border:1px solid var(--hair);background:var(--card);padding:14px 16px}
-.stream b{display:block;color:var(--navy);font-size:14.5px}
-.stream small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
-.rules{margin:22px 0 0;padding:16px 20px;background:var(--warm);border-left:3px solid var(--gold);font-size:13px;color:var(--body);list-style:none}
-.rules li{position:relative;padding-left:12px;margin:4px 0}
-.rules li:before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
-
-/* ---------- 07 join ---------- */
-.join{background:linear-gradient(125deg,#F7F3E9,#EDF2F8)}
-.join .split{align-items:start}
-.benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.benefit{border-top:1px solid var(--hair);padding-top:14px}
-.benefit .no{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--gold);font-size:22px;line-height:1}
-.benefit b{display:block;color:var(--navy);font-size:15px;margin-top:4px}
-.benefit p{font-size:12.5px;color:var(--muted);line-height:1.65;margin:4px 0 0}
-.gift-card{padding:clamp(22px,3.4vw,46px);border:1px solid #D4CBB8;background:rgba(255,255,255,.78)}
-.gift-art{width:100%;aspect-ratio:16/9;background:linear-gradient(140deg,#0F172A 0%,#1C2A4A 60%,#2E2713 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;position:relative;margin-bottom:24px;overflow:hidden}
-.gift-art:before{content:'';position:absolute;inset:14px;border:1px solid rgba(231,213,163,.35)}
-.gift-art .ga-mark{font-size:12px;letter-spacing:.4em;color:var(--gold-l);margin-bottom:8px}
-.gift-art .ga-word{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(44px,5vw,72px);letter-spacing:.1em;line-height:1}
-.gift-art .ga-sub{font-size:10px;letter-spacing:.3em;color:var(--gold-l);margin-top:10px;font-weight:600}
-.gift-card h3{font-size:clamp(20px,2vw,25px);margin:10px 0 6px;line-height:1.3}
-.gift-card p.small{font-size:13.5px;color:var(--body);margin:0 0 4px}
-.gift-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
-.gift-buttons .cta{background:var(--navy);color:#fff;border-color:var(--navy)}
-.gift-buttons .cta:hover{background:var(--gold);border-color:var(--gold);color:#fff}
-.gift-note{font-size:12px;color:var(--muted);margin:6px 0 10px}
-.gift-card details{border-top:1px solid var(--hair);padding-top:14px;margin-top:12px;font-size:14px}
-.gift-card summary{cursor:pointer;font-weight:700;color:var(--navy);letter-spacing:.01em}
-.gift-card details ol,.gift-card details ul{margin:10px 0 4px;padding-left:20px;font-size:13.5px;color:var(--body)}
-.gift-card details li{margin:6px 0}
-.gift-card details li b{color:var(--navy)}
-.tablewrap{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--hair);padding-top:clamp(28px,3vw,42px);overflow-x:auto}
-.tablewrap h3{font-size:clamp(22px,2.4vw,32px);margin:10px 0 18px;line-height:1.2}
-.compare{width:100%;border-collapse:collapse;font-size:14px;min-width:560px;background:#fff}
-.compare th,.compare td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hair);vertical-align:top}
-.compare thead th{background:var(--navy);color:#fff;font-weight:700;border-bottom:0}
-.compare thead th:last-child{color:var(--gold-l)}
-.compare tbody td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
-.compare tbody tr:nth-child(odd) td{background:var(--card)}
-
-/* ---------- 08 faq ---------- */
-.faq{background:#fff}
-.faqlist{margin-top:8px;border-top:1px solid var(--hair)}
-.faqitem{border-bottom:1px solid var(--hair)}
-.faqitem summary{cursor:pointer;list-style:none;padding:18px 0;display:flex;gap:14px;align-items:flex-start;font-weight:700;color:var(--navy);font-size:clamp(15px,1.5vw,18px);line-height:1.5}
-.faqitem summary::-webkit-details-marker{display:none}
-.faqitem summary .qbadge{flex:0 0 auto;width:24px;height:24px;border-radius:4px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:15px;margin-top:1px}
-.faqitem summary:after{content:'+';margin-left:auto;color:var(--gold);font-size:22px;line-height:1.2;font-weight:400}
-.faqitem[open] summary:after{content:'–'}
-.faqitem .ans{padding:0 0 20px 38px;font-size:14.5px;color:var(--body);line-height:1.85}
-.notice{border:1px solid var(--hair);text-align:center;padding:18px 20px;color:var(--navy);margin-top:30px;font-size:14px;line-height:1.8;background:var(--warm)}
-.world{margin-top:clamp(48px,6vw,84px);border-top:1px solid var(--hair);padding-top:clamp(34px,4vw,56px)}
-.world .split{align-items:center}
-.wlinks{margin-top:6px}
-.wlinks a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair);font-size:13px;letter-spacing:.14em;font-weight:700;color:var(--navy);transition:color .2s,padding .2s}
-.wlinks a:hover{color:var(--gold);padding-left:4px}
-.wlinks a span{color:var(--gold);font-weight:400}
-.world-art{position:relative;z-index:1;background:var(--navy);color:#fff;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;min-height:240px;overflow:hidden}
-.world-art:before{content:'';position:absolute;inset:14px;border:1px solid rgba(231,213,163,.3);pointer-events:none}
-.world-art .wa-kick{font-size:10px;letter-spacing:.3em;color:var(--gold-l);font-weight:600}
-.world-art .wa-quote{font-family:'Noto Serif KR','Playfair Display',serif;font-size:clamp(20px,2.2vw,28px);color:#fff;line-height:1.6;margin:12px 0 0}
-.world-art .wa-quote i{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--gold-l)}
-
-footer{background:var(--navy);color:#94A3B8;text-align:center;padding:30px 20px;font-size:10px;letter-spacing:.2em;line-height:1.9}
-footer b{color:var(--gold-l);font-weight:600}
-
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:120px;padding-bottom:70px;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero .halo{position:absolute;right:-10%;top:-10%;width:70vw;height:70vw;max-width:980px;max-height:980px;border-radius:50%;z-index:-3;
+  background:radial-gradient(circle,rgba(212,175,55,.20) 0%,rgba(212,175,55,.07) 32%,transparent 62%);
+  border:1px solid rgba(212,175,55,.18);box-shadow:0 0 120px rgba(212,175,55,.10) inset}
+.hero .halo:before,.hero .halo:after{content:"";position:absolute;inset:12%;border-radius:50%;border:1px dashed rgba(212,175,55,.22)}
+.hero .halo:after{inset:28%;border-style:solid;border-color:rgba(240,213,122,.25)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;align-items:center;width:100%;max-width:1500px;margin:0 auto}
+.hero .badge{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.26em;color:var(--gold-l);border:1px solid var(--hair);padding:8px 14px;background:var(--glass);backdrop-filter:blur(8px)}
+.hero h1{font-size:clamp(92px,15.5vw,236px);line-height:.82;margin:26px 0 8px;letter-spacing:-.02em;font-weight:900;font-style:italic;display:flex}
+.hero h1 .ch{display:inline-block;transform:translateY(110%) rotate(6deg);opacity:0;animation:chIn 1s cubic-bezier(.2,.8,.2,1) forwards;background:linear-gradient(180deg,#FFFFFF 0%,#F0D57A 48%,#9E7D20 105%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 80px rgba(212,175,55,.25)}
+.hero h1 .dot{animation-delay:.52s !important;color:var(--gold-l);-webkit-text-fill-color:var(--gold-l)}
+@keyframes chIn{to{transform:none;opacity:1}}
+.hero .slg{font-family:var(--ff-d);font-weight:600;font-size:clamp(20px,2.3vw,34px);line-height:1.5;color:var(--ink);margin:10px 0 12px}
+.hero .slg span{display:inline-block;opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .en{font-size:13px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.hero .desc{color:var(--muted);max-width:44ch;margin:14px 0 0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:15px 24px;font-size:12px;font-weight:700;letter-spacing:.16em;border:1px solid var(--hair);color:var(--ink);background:var(--glass);backdrop-filter:blur(10px);transition:.25s;position:relative;overflow:hidden}
+.btn i{font-style:normal;color:var(--gold-l)}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 14px 40px rgba(212,175,55,.16)}
+.btn.gold{background:linear-gradient(120deg,var(--gold-d),var(--gold) 45%,var(--gold-l));color:#05070C;border-color:transparent;font-weight:800}
+.btn.gold i{color:#05070C}
+.btn.gold:hover{box-shadow:0 18px 50px rgba(212,175,55,.38)}
+.hero .side{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px}
+.prism{width:min(30vw,420px);aspect-ratio:1;position:relative;perspective:900px}
+.prism .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(212,175,55,.32);animation:spin 26s linear infinite}
+.prism .ring:nth-child(2){inset:14%;border-color:rgba(240,213,122,.38);animation-duration:18s;animation-direction:reverse;border-style:dashed}
+.prism .ring:nth-child(3){inset:30%;border-color:rgba(19,32,59,1);box-shadow:0 0 60px rgba(212,175,55,.25),inset 0 0 40px rgba(212,175,55,.18);background:radial-gradient(circle at 35% 30%,rgba(240,213,122,.25),rgba(13,22,41,.6) 60%,transparent)}
+.prism .core{position:absolute;inset:0;display:grid;place-items:center;font:italic 900 clamp(80px,11vw,160px)/1 var(--ff-d);background:linear-gradient(180deg,#F0D57A,#9E7D20);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(212,175,55,.45))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .meta{position:absolute;left:clamp(18px,6vw,90px);bottom:24px;font-size:11px;letter-spacing:.22em;color:var(--muted);display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.hero .meta b{color:var(--gold-l);font-weight:700}
+.hero .meta .scroll{display:inline-flex;gap:8px;align-items:center;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+/* marquee */
+.marquee{border-top:1px solid var(--hair2);border-bottom:1px solid var(--hair2);overflow:hidden;padding:16px 0;background:rgba(8,11,20,.6);white-space:nowrap}
+.marquee .track{display:inline-flex;gap:40px;font:italic 600 clamp(16px,1.8vw,24px)/1 var(--ff-d);letter-spacing:.14em;color:rgba(240,213,122,.55);animation:slide 26s linear infinite}
+.marquee .track b{color:var(--gold);font-weight:400;font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* ---------- about bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:44px}
+.card{position:relative;border:1px solid var(--hair2);background:linear-gradient(160deg,rgba(13,22,41,.85),rgba(8,11,20,.9));padding:26px;border-radius:14px;overflow:hidden;transform-style:preserve-3d;transition:border-color .3s,box-shadow .3s;will-change:transform}
+.card:before{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(212,175,55,.16),transparent 42%)}
+.card:after{content:"";position:absolute;inset:0;border-radius:14px;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(240,213,122,.75),rgba(212,175,55,.1) 45%,transparent 62%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card:hover{border-color:rgba(212,175,55,.35);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.card:hover:before,.card:hover:after{opacity:1}
+.card .lbl{font-size:10px;letter-spacing:.24em;color:var(--gold);font-weight:700}
+.card h3{font-size:clamp(22px,2.3vw,34px);margin:10px 0 8px;line-height:1.1}
+.card p{margin:0;font-size:14.5px;color:var(--body)}
+.c-big{grid-column:span 6;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+.c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-6{grid-column:span 6}
+.c-big .num{font:italic 400 46px/1 var(--ff-d);color:rgba(240,213,122,.28)}
+.c-wide{grid-column:span 12}
+.bigword{font:italic 700 clamp(40px,5.5vw,84px)/1 var(--ff-d);color:rgba(240,213,122,.9);letter-spacing:-.02em}
+.infobar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--hair);border-radius:12px;overflow:hidden;margin-top:14px;background:rgba(13,22,41,.4)}
+.infobar div{padding:18px 20px;border-right:1px solid var(--hair)}
+.infobar div:last-child{border-right:0}
+.infobar span{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted);margin-bottom:6px}
+.infobar b{font:600 16px/1.4 var(--ff-d);color:var(--ink)}
+.note{margin-top:14px;font-size:12.5px;color:var(--muted);border-left:2px solid var(--gold);padding-left:14px}
+/* ---------- story sticky ---------- */
+.story{padding:0;height:320vh;position:relative}
+.story .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;padding:80px clamp(18px,6vw,90px) 40px}
+.story .layers{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.story .layers i{position:absolute;border-radius:50%;border:1px solid rgba(212,175,55,.16)}
+.story .layers i:nth-child(1){width:64vw;height:64vw;right:-18vw;top:-10vw}
+.story .layers i:nth-child(2){width:44vw;height:44vw;right:-8vw;top:10vw;border-style:dashed;border-color:rgba(240,213,122,.18)}
+.story .layers i:nth-child(3){width:30vw;height:30vw;left:-12vw;bottom:-14vw;background:radial-gradient(circle,rgba(212,175,55,.10),transparent 70%);border:0}
+.story .wrap{width:100%;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center}
+.story .title{font-size:clamp(48px,7.4vw,116px);line-height:.92;margin:18px 0}
+.story .stage{position:relative;min-height:300px}
+.story .slide{position:absolute;inset:0;opacity:0;transform:translateY(28px) scale(.98);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.story .slide.on{opacity:1;transform:none;pointer-events:auto}
+.story .slide .idx{font:italic 400 15px/1 var(--ff-d);color:var(--gold);letter-spacing:.2em}
+.story .slide h3{font-size:clamp(30px,3.4vw,52px);margin:12px 0 10px;line-height:1.05}
+.story .slide p{max-width:42ch;color:var(--body)}
+.story .steps{display:flex;gap:10px;margin-top:34px}
+.story .steps button{flex:1;text-align:left;border:0;border-top:1px solid rgba(255,255,255,.14);background:none;padding:14px 0 0;font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:700;transition:.3s}
+.story .steps button.on{border-top-color:var(--gold-l);color:var(--gold-l)}
+.story .steps button b{display:block;font:italic 400 20px/1.4 var(--ff-d);letter-spacing:0;margin-bottom:2px}
+/* ---------- values ---------- */
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.val{padding:30px 26px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between}
+.val .no{font:italic 400 54px/1 var(--ff-d);color:rgba(240,213,122,.3)}
+.val h3{font-size:clamp(26px,2.6vw,38px);margin:16px 0 6px}
+.val h3 em{display:block;font-style:normal;font-family:var(--ff-b);font-size:11px;letter-spacing:.22em;color:var(--gold);margin-bottom:8px}
+.val p{font-size:14px;color:var(--body)}
+.val .open{font-size:11px;letter-spacing:.18em;color:var(--gold-l);margin-top:18px;display:inline-flex;gap:8px;align-items:center}
+.val .more{max-height:0;overflow:hidden;transition:max-height .45s ease;font-size:13.5px;color:var(--muted)}
+.val.open .more{max-height:220px;margin-top:10px}
+/* ---------- roles ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 22px}
+.tab{padding:12px 18px;border:1px solid var(--hair2);background:rgba(13,22,41,.5);font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--body);transition:.25s;border-radius:999px}
+.tab b{color:var(--gold);margin-right:8px;font-family:var(--ff-d);font-style:italic}
+.tab.on{background:linear-gradient(120deg,var(--gold-d),var(--gold-l));color:#05070C;border-color:transparent}
+.tab.on b{color:#05070C}
+.panels{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.panel{display:none;grid-column:1/-1;grid-template-columns:1.1fr .9fr;gap:26px;padding:32px;border:1px solid var(--hair);border-radius:16px;background:linear-gradient(150deg,rgba(19,32,59,.8),rgba(8,11,20,.9))}
+.panel.on{display:grid}
+.panel h3{font-size:clamp(30px,3.4vw,50px);margin:6px 0 8px}
+.panel .role-l{font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.panel ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.panel li{position:relative;padding-left:22px;font-size:14.5px}
+.panel li:before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:11px;top:3px}
+.panel .side-note{align-self:end;font-size:13px;color:var(--muted);border-top:1px solid var(--hair);padding-top:16px}
+/* ---------- pipeline ---------- */
+.pipe{margin-top:44px;border:1px solid var(--hair);border-radius:18px;background:linear-gradient(160deg,rgba(13,22,41,.75),rgba(5,7,12,.85));padding:clamp(18px,3vw,40px);position:relative;overflow:hidden}
+.pipe .flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:stretch}
+.pipe .flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.pipe .flow svg path{fill:none;stroke:rgba(212,175,55,.22);stroke-width:1.4}
+.pipe .flow svg path.lit{stroke:var(--gold-l);stroke-width:2;filter:drop-shadow(0 0 6px rgba(240,213,122,.8));stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.node{position:relative;z-index:1;text-align:left;border:1px solid var(--hair2);background:rgba(8,11,20,.78);border-radius:14px;padding:22px 20px;min-height:150px;transition:.3s;display:flex;flex-direction:column;gap:8px}
+.node .n{font:italic 400 14px/1 var(--ff-d);color:var(--gold);letter-spacing:.2em}
+.node b{font-family:var(--ff-d);font-weight:600;font-size:clamp(18px,1.9vw,26px);color:var(--ink)}
+.node small{font-size:12px;color:var(--muted);line-height:1.5}
+.node:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.45)}
+.node.on{border-color:var(--gold-l);background:linear-gradient(160deg,rgba(212,175,55,.18),rgba(13,22,41,.9));box-shadow:0 0 0 1px rgba(240,213,122,.35),0 24px 50px rgba(212,175,55,.14)}
+.pipe .out{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;border-top:1px solid var(--hair);padding-top:18px}
+.pipe .out .k{font:italic 400 44px/1 var(--ff-d);color:var(--gold-l)}
+.pipe .out h4{margin:0 0 4px;font-size:22px}
+.pipe .out p{margin:0;font-size:14.5px;color:var(--body);max-width:70ch}
+.pipe .mini{margin-top:10px;font-size:11.5px;color:var(--muted)}
+/* ---------- roadmap ---------- */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;counter-reset:ph}
+.ph{padding:28px 24px;min-height:230px;position:relative}
+.ph .tag{font-size:10px;letter-spacing:.24em;color:var(--gold);font-weight:700}
+.ph .big{font:italic 900 64px/1 var(--ff-d);color:rgba(240,213,122,.22);margin:16px 0 4px}
+.ph h3{font-size:22px;margin:0 0 8px}
+.ph p{font-size:13.5px;color:var(--body);margin:0}
+.ph:before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+/* ---------- archive ---------- */
+.arch{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.arc{padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.arc .no{font:italic 400 40px/1 var(--ff-d);color:rgba(240,213,122,.3)}
+.arc h3{font-size:24px;margin:14px 0 4px}
+.arc span{font-size:10px;letter-spacing:.2em;color:var(--gold)}
+.streams{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stream{padding:10px 18px;border:1px solid var(--hair);border-radius:999px;font-size:12.5px;color:var(--ink);background:rgba(13,22,41,.6)}
+.stream b{color:var(--gold-l);font-weight:600}
+.disc{margin-top:20px;display:grid;gap:6px;font-size:12.5px;color:var(--muted)}
+/* ---------- join ---------- */
+.join-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+.jcard{padding:28px}
+.jcard .no{font:italic 400 34px/1 var(--ff-d);color:var(--gold)}
+.jcard h3{font-size:24px;margin:12px 0 6px}
+.jcard p{margin:0;font-size:14px;color:var(--body)}
+.proposal{grid-column:1/-1;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:clamp(26px,4vw,50px);border:1px solid rgba(212,175,55,.35);border-radius:18px;background:
+  radial-gradient(600px circle at 85% 20%,rgba(212,175,55,.20),transparent 60%),linear-gradient(150deg,rgba(19,32,59,.9),rgba(5,7,12,.95))}
+.proposal .k{font-size:11px;letter-spacing:.28em;color:var(--gold);font-weight:700}
+.proposal h3{font-size:clamp(26px,3.1vw,46px);line-height:1.15;margin:14px 0 8px}
+.proposal .sub{font-size:12px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.proposal p.small{font-size:13px;color:var(--body);margin:14px 0 0}
+.proposal .pcta{display:flex;flex-direction:column;gap:10px}
+.proposal .pcta .btn{justify-content:space-between}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.steps4{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.steps4 li{display:grid;grid-template-columns:44px 1fr;gap:12px;font-size:13.5px}
+.steps4 b.n{font:italic 400 26px/1 var(--ff-d);color:var(--gold)}
+.steps4 b.t{display:block;color:var(--ink);font-family:var(--ff-d);font-size:17px;font-weight:600;margin-bottom:2px}
+.check{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:13.5px}
+.check li{padding-left:22px;position:relative}
+.check li:before{content:"◇";position:absolute;left:0;color:var(--gold)}
+.rules{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;font-size:13.5px}
+.rules li{padding-left:18px;border-left:2px solid var(--gold);padding-left:14px}
+table.why{width:100%;border-collapse:collapse;margin-top:22px;font-size:13.5px}
+table.why th,table.why td{padding:14px 16px;border-bottom:1px solid var(--hair2);text-align:left;vertical-align:top}
+table.why th{font-size:10.5px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+table.why td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+table.why td:last-child{color:var(--gold-l)}
+/* ---------- faq ---------- */
+.faq{margin-top:36px;border-top:1px solid var(--hair2)}
+details{border-bottom:1px solid var(--hair2)}
+summary{list-style:none;cursor:pointer;display:flex;gap:18px;align-items:center;padding:22px 6px;font-family:var(--ff-d);font-size:clamp(17px,1.7vw,24px);color:var(--ink);transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary .q{font:italic 400 15px/1 var(--ff-d);color:var(--gold);min-width:24px}
+summary .plus{margin-left:auto;width:26px;height:26px;border:1px solid var(--hair);border-radius:50%;display:grid;place-items:center;font-size:14px;color:var(--gold-l);transition:transform .3s}
+details[open] summary .plus{transform:rotate(45deg)}
+details[open] summary{color:var(--gold-l)}
+details .a{padding:0 6px 24px 48px;font-size:14.5px;color:var(--body);max-width:80ch}
+/* ---------- footer ---------- */
+footer{padding:clamp(80px,10vw,150px) clamp(18px,6vw,90px) 40px;border-top:1px solid var(--hair2);position:relative;overflow:hidden;z-index:2}
+footer h2{font-size:clamp(42px,7vw,110px);max-width:14ch}
+.foot-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 60px}
+.foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;border-top:1px solid var(--hair2);padding-top:20px;font-size:11px;letter-spacing:.16em;color:var(--muted)}
+/* ---------- pdf drawer ---------- */
+#drawer{position:fixed;inset:0;z-index:150;display:none}
+#drawer.open{display:block}
+#drawer .veil{position:absolute;inset:0;background:rgba(3,5,9,.82);backdrop-filter:blur(6px)}
+#drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(92vw,980px);background:#0A101D;border-left:1px solid var(--hair);display:flex;flex-direction:column;animation:drawIn .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes drawIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+#drawer .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;border-bottom:1px solid var(--hair2)}
+#drawer .top b{font-family:var(--ff-d);font-size:18px;color:var(--ink);font-weight:600}
+#drawer .top .acts{display:flex;gap:8px;flex-wrap:wrap}
+#drawer .top a,#drawer .top button{font-size:11px;letter-spacing:.12em;font-weight:700;padding:9px 14px;border:1px solid var(--hair);color:var(--gold-l);background:rgba(212,175,55,.06)}
+#drawer .top a:hover,#drawer .top button:hover{background:var(--gold);color:#05070C}
+#drawer iframe{flex:1;width:100%;border:0;background:#0A101D}
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:160;background:rgba(13,22,41,.95);border:1px solid var(--gold);color:var(--gold-l);font-size:12.5px;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 /* ---------- responsive ---------- */
-@media(max-width:900px){
-  .artgrid{grid-template-columns:repeat(2,1fr);gap:18px}
-  .streams{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero .side{display:none}
+  .c-big,.c-6,.c-wide{grid-column:span 12}.c-3{grid-column:span 6}.c-4{grid-column:span 6}
+  .values-grid,.road,.arch{grid-template-columns:repeat(2,1fr)}
+  .story .wrap,.panels,.panel.on,.proposal,.join-grid{grid-template-columns:1fr}
+  .infobar{grid-template-columns:repeat(2,1fr)}
+  .infobar div:nth-child(2){border-right:0}
+  .infobar div:nth-child(1),.infobar div:nth-child(2){border-bottom:1px solid var(--hair)}
+  .two{grid-template-columns:1fr}
+  .pipe .flow{grid-template-columns:repeat(2,1fr)}
+  .pipe .flow svg{display:none}
+  nav{display:none}
 }
-@media(max-width:850px){
-  header{flex-wrap:wrap;gap:8px;padding:10px 5vw}
-  .brand{font-size:24px}
-  nav{order:3;width:100%;overflow:auto;white-space:nowrap;padding:4px 0 2px;gap:20px;scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  .navlive{margin-left:auto;padding:8px 12px}
-  .hero{min-height:680px;height:88svh;align-items:flex-end;padding:0 6vw 84px}
-  .hero:after{background:linear-gradient(0deg,rgba(15,23,42,.97),rgba(15,23,42,.62) 46%,rgba(15,23,42,.18) 86%)}
-  .hero-copy{max-width:100%}
-  .hero h1{font-size:clamp(92px,26vw,170px)}
-  .hero-index{display:none}
-  .scroll{left:6vw}
-  section{padding:64px 6vw}
-  .split,.story,.subgrid,.pillrow{grid-template-columns:1fr}
-  .story-art{min-height:0;aspect-ratio:16/9}
-  .story-copy{padding:56px 6vw 66px}
-  .choices{grid-template-columns:1fr 1fr}
-  .timeline{grid-template-columns:1fr 1fr;gap:22px 18px}
-  .benefits{grid-template-columns:1fr 1fr}
-  .frame{padding:0 16px 16px 0}
-  .frame:after{inset:16px 0 0 16px}
-  .facts{grid-template-columns:1fr 1fr;gap:16px 14px}
-  .roleframe{min-height:360px}
-  .streams{grid-template-columns:1fr 1fr}
-  .dlg-head{padding:20px 20px}
-  .dlg-body{padding:20px 20px 24px}
-  .quote{flex-direction:column;gap:4px}
+@media (max-width:560px){
+  .c-3,.c-4,.c-6{grid-column:span 12}
+  .values-grid,.road,.arch{grid-template-columns:1fr}
+  .story{height:260vh}
+  .hero h1{font-size:clamp(74px,22vw,120px)}
+  .hero .meta{position:static;margin-top:36px}
+  .pipe .flow{grid-template-columns:1fr 1fr;gap:8px}
+  .node{min-height:120px;padding:16px 14px}
+  .hero .ctas .btn{padding:13px 16px;font-size:11px}
 }
-@media(max-width:520px){
-  .choices{grid-template-columns:1fr 1fr}
-  .choices button{font-size:13px;padding:11px 10px}
-  .streams{grid-template-columns:1fr}
-  .benefits{grid-template-columns:1fr}
-  .faqitem .ans{padding-left:0}
-}
-@media(prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-  .js .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .hero h1 .ch,.hero .slg span{opacity:1;transform:none}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="#home">EDIT<span>✦</span><em>OFFICIAL WEBSITE</em></a>
+<div class="aurora"></div>
+<div class="grain"></div>
+<div id="intro" aria-hidden="true"><div style="text-align:center"><div class="mark">EDIT</div><div class="bar"></div></div></div>
+<div id="bar"></div>
+<div class="cur"></div><div class="cur2"></div>
+
+<header id="hd">
+  <a class="brand" href="#top" aria-label="EDIT 홈"><b>EDIT</b><em>OFFICIAL WEBSITE</em></a>
   <nav aria-label="주 메뉴">
-    <a href="#about">ABOUT</a>
-    <a href="#story">STORY</a>
-    <a href="#values">VALUES</a>
-    <a href="#roles">ROLES</a>
-    <a href="#roadmap">ROADMAP</a>
-    <a href="#archive">ARCHIVE</a>
-    <a href="#join">JOIN</a>
+    <a href="#about">ABOUT</a><a href="#story">STORY</a><a href="#values">VALUES</a><a href="#roles">ROLES</a><a href="#pipeline">HOW</a><a href="#roadmap">ROADMAP</a><a href="#archive">ARCHIVE</a><a href="#join">JOIN</a>
   </nav>
-  <a class="navlive" href="#faq">FAQ ↗</a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="chip" id="navPdf">PROPOSAL ↗</button>
+    <a class="chip" href="https://open.kakao.com/o/sRyVoMBg" target="_blank" rel="noopener noreferrer">가입·협업 문의 ↗</a>
+  </div>
 </header>
 
-<main>
-<!-- ============ HERO ============ -->
-<section class="hero" id="home">
-  <div class="hero-art" aria-hidden="true">
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id="glow" cx="74%" cy="40%" r="58%">
-          <stop offset="0" stop-color="#B8912E" stop-opacity=".5"/>
-          <stop offset=".5" stop-color="#B8912E" stop-opacity=".12"/>
-          <stop offset="1" stop-color="#0F172A" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="1440" height="900" fill="#0F172A"/>
-      <rect width="1440" height="900" fill="url(#glow)"/>
-      <g fill="none" stroke="#B8912E">
-        <circle cx="1080" cy="360" r="170" stroke-opacity=".34"/>
-        <circle cx="1080" cy="360" r="270" stroke-opacity=".24" stroke-dasharray="2 10"/>
-        <circle cx="1080" cy="360" r="400" stroke-opacity=".15"/>
-        <circle cx="1080" cy="360" r="540" stroke-opacity=".09"/>
-      </g>
-      <text x="1080" y="470" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="330" fill="#E7D5A3" opacity=".16">E.</text>
-      <g stroke="#FFFFFF" stroke-opacity=".05">
-        <line x1="240" y1="0" x2="240" y2="900"/>
-        <line x1="480" y1="0" x2="480" y2="900"/>
-        <line x1="720" y1="0" x2="720" y2="900"/>
-        <line x1="960" y1="0" x2="960" y2="900"/>
-        <line x1="1200" y1="0" x2="1200" y2="900"/>
-      </g>
-    </svg>
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" aria-label="EDIT 공식 웹사이트">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="halo" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="badge reveal">✦ EDIT — OFFICIAL WEBSITE · CREATOR &amp; ENTERTAINMENT ORGANIZATION</div>
+      <h1 aria-label="Edit."><span class="ch" style="animation-delay:.05s">E</span><span class="ch" style="animation-delay:.12s">d</span><span class="ch" style="animation-delay:.19s">i</span><span class="ch" style="animation-delay:.26s">t</span><span class="ch dot" style="animation-delay:.33s">.</span></h1>
+      <p class="slg" id="slg">당신의 취향을 수정해드릴 편집자들의 모임.</p>
+      <div class="en">The editors who will refine your taste.</div>
+      <p class="desc">서로 다른 취향과 개성이 모여 하나의 콘텐츠가 됩니다.</p>
+      <div class="ctas">
+        <a class="btn gold" href="https://open.kakao.com/o/sRyVoMBg" target="_blank" rel="noopener noreferrer">가입·협업 문의 <i>↗</i></a>
+        <button class="btn" data-open-pdf>제안서 미리보기 <i>↓</i></button>
+        <a class="btn" href="#about">EDIT 알아보기 <i>↗</i></a>
+      </div>
+    </div>
+    <div class="side" aria-hidden="true">
+      <div class="prism" id="prism">
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+        <div class="core">E.</div>
+      </div>
+    </div>
   </div>
-  <div class="hero-copy">
-    <span class="kick">✦ &nbsp;EDIT — OFFICIAL WEBSITE</span>
-    <div class="hero-kicker">CREATOR &amp; ENTERTAINMENT ORGANIZATION</div>
-    <h1>Edit<span>.</span></h1>
-    <p class="tagline">당신의 취향을 수정해드릴<br>편집자들의 모임.</p>
-    <p class="sub">The editors who will refine your taste.<br>서로 다른 취향과 개성이 모여 하나의 콘텐츠가 됩니다.</p>
-    <div class="date">2026 <i>·</i> 2027</div>
-    <div class="count" id="count">SINCE 11 · 10</div>
-    <a class="cta" href="#about">EDIT 알아보기 <span>↗</span></a>
+  <div class="meta">
+    <span><b>2026 · 2027</b></span><span>SINCE 11 · 10</span>
+    <span class="scroll">SCROLL TO EXPLORE ↓</span>
+    <span style="margin-left:auto">01 — 08 / THE EDIT</span>
   </div>
-  <div class="hero-index">01 — 08 &nbsp; / &nbsp; THE EDIT</div>
-  <a class="scroll" href="#about">SCROLL TO EXPLORE ↓</a>
 </section>
 
-<!-- ============ 01 ABOUT ============ -->
-<section class="about" id="about">
-  <div class="split">
-    <div class="frame reveal">
-      <div class="monogram">
-        <span class="mg-mark">✦ &nbsp;✦ &nbsp;✦</span>
-        <span class="mg-word">EDIT</span>
-        <span class="mg-rule"></span>
-        <span class="mg-sub">OFFICIAL · EST. 11.10</span>
-        <span class="mg-slogan">당신의 취향을 수정해드릴<br>편집자들의 모임</span>
-      </div>
-    </div>
-    <div class="reveal">
-      <span class="kick">01 / MEET EDIT</span>
-      <h2>Hello,<br>we're <i>EDIT.</i></h2>
-      <p class="lead">당신의 하루에 작은 취향을 더하는 편집자들의 모임.<br>서로 다른 취향과 개성을 가진 창작자들이 모여 하나의 콘텐츠를 만들어갑니다.</p>
-      <div class="facts">
-        <div><small>NAME</small><b>EDIT</b></div>
-        <div><small>EST.</small><b>11 · 10</b></div>
-        <div><small>FOUNDER</small><b>극야</b></div>
-        <div><small>FIELDS</small><b>오디오 · 라이브 · YouTube · 숏폼</b></div>
-      </div>
-    </div>
-  </div>
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
-  <div class="subgrid">
-    <div class="reveal">
-      <span class="kick">BRAND IDENTITY</span>
-      <table class="spec">
-        <tbody>
-          <tr><td>브랜드 이미지</td><td>다채로운 색상과 개성</td></tr>
-          <tr><td>디자인</td><td>현대적이고 세련된 스타일</td></tr>
-          <tr><td>분위기</td><td>전문적이면서 자유로운 창작</td></tr>
-          <tr><td>지향점</td><td>엔터테인먼트 기업</td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:13.5px;color:var(--muted);margin-top:14px">EDIT은 단순한 방송팀이나 팬클럽이 아닌, 독립 크리에이터·엔터테인먼트 조직입니다.</p>
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="kick reveal">01 / MEET EDIT</div>
+  <h2 class="reveal">Hello, we're <i>EDIT.</i></h2>
+  <p class="lead reveal d1">당신의 하루에 작은 취향을 더하는 편집자들의 모임. 서로 다른 취향과 개성을 가진 창작자들이 모여 하나의 콘텐츠를 만들어갑니다.</p>
+
+  <div class="bento" id="bento">
+    <div class="card c-big reveal" data-tilt>
+      <div><div class="lbl">BRAND IDENTITY</div><h3>다채로운 색상과 개성</h3></div>
+      <div class="bigword">EDIT</div>
     </div>
-    <div class="reveal">
-      <span class="kick">ROLES</span>
-      <div class="rolecard" style="margin-top:12px">
-        <span class="kick">FOUNDER · DIRECTOR</span>
-        <div class="name">극야</div>
-        <b>창립자 · 총괄 책임자</b>
-        <p>방송 진행과 콘텐츠 기획, 조직 운영을 총괄하는 개인 활동명이자 리더입니다. 자연스럽고 편안한 대화 중심의 진행을 지향합니다.</p>
+    <div class="card c-3 reveal d1" data-tilt><div class="num">01</div><div class="lbl">DESIGN</div><h3>현대적이고 세련된 스타일</h3><p>절제된 디자인과 명확한 언어로 브랜드를 정리합니다.</p></div>
+    <div class="card c-3 reveal d2" data-tilt><div class="num">02</div><div class="lbl">ATMOSPHERE</div><h3>전문적이면서 자유로운 창작</h3><p>각자의 개성은 그대로, 완성도는 함께 높입니다.</p></div>
+    <div class="card c-4 reveal" data-tilt><div class="num">03</div><div class="lbl">DIRECTION</div><h3>엔터테인먼트 기업</h3><p>EDIT은 단순한 방송팀이나 팬클럽이 아닌, 독립 크리에이터·엔터테인먼트 조직입니다.</p></div>
+    <div class="card c-4 reveal d1" data-tilt><div class="lbl">FOUNDER · DIRECTOR</div><h3>극야</h3><p>창립자 · 총괄 책임자. 방송 진행과 콘텐츠 기획, 조직 운영을 총괄하는 개인 활동명이자 리더입니다. 자연스럽고 편안한 대화 중심의 진행을 지향합니다.</p></div>
+    <div class="card c-4 reveal d2" data-tilt><div class="lbl">ORGANIZATION · BRAND</div><h3>EDIT</h3><p>방송·YouTube·콘텐츠·창작자 협업이 이루어지는 조직 브랜드입니다. 극야 개인의 방송 활동과 EDIT의 조직 활동은 구분됩니다.</p></div>
+    <div class="card c-wide reveal">
+      <div class="infobar">
+        <div><span>NAME</span><b>EDIT</b></div>
+        <div><span>EST.</span><b>11 · 10</b></div>
+        <div><span>FOUNDER</span><b>극야</b></div>
+        <div><span>FIELDS</span><b>오디오 · 라이브 · YouTube · 숏폼</b></div>
       </div>
-      <div class="rolecard soft">
-        <span class="kick">ORGANIZATION · BRAND</span>
-        <div class="name en">EDIT</div>
-        <b>독립 크리에이터·엔터테인먼트 조직</b>
-        <p>방송·YouTube·콘텐츠·창작자 협업이 이루어지는 조직 브랜드입니다. 극야 개인의 방송 활동과 EDIT의 조직 활동은 구분됩니다.</p>
-      </div>
-      <div class="note"><b>NOTE</b>EDIT의 모든 구성원이 극야 개인의 방송에 소속된 것은 아니며, 각 창작자의 개성과 개인 활동을 존중합니다.</div>
+      <p class="note">NOTE — EDIT의 모든 구성원이 극야 개인의 방송에 소속된 것은 아니며, 각 창작자의 개성과 개인 활동을 존중합니다.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ 02 STORY ============ -->
-<section class="story" id="story">
-  <div class="story-art" aria-hidden="true">
-    <svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="sa" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#16223E"/><stop offset="1" stop-color="#0C1426"/>
-        </linearGradient>
-        <radialGradient id="sg" cx="22%" cy="74%" r="70%">
-          <stop offset="0" stop-color="#B8912E" stop-opacity=".4"/><stop offset="1" stop-color="#B8912E" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="800" height="900" fill="url(#sa)"/>
-      <rect width="800" height="900" fill="url(#sg)"/>
-      <g fill="none" stroke="#E7D5A3">
-        <circle cx="40" cy="880" r="230" stroke-opacity=".22"/>
-        <circle cx="40" cy="880" r="360" stroke-opacity=".14"/>
-        <circle cx="40" cy="880" r="500" stroke-opacity=".09"/>
-        <circle cx="40" cy="880" r="640" stroke-opacity=".06"/>
-      </g>
-      <g fill="#B8912E">
-        <rect x="70"  y="420" width="7" height="60"  rx="3.5" opacity=".45"/>
-        <rect x="94"  y="392" width="7" height="116" rx="3.5" opacity=".6"/>
-        <rect x="118" y="356" width="7" height="188" rx="3.5" opacity=".75"/>
-        <rect x="142" y="318" width="7" height="264" rx="3.5" opacity=".9"/>
-        <rect x="166" y="380" width="7" height="140" rx="3.5" opacity=".55"/>
-        <rect x="190" y="340" width="7" height="220" rx="3.5" opacity=".8"/>
-        <rect x="214" y="296" width="7" height="308" rx="3.5" opacity=".55"/>
-        <rect x="238" y="360" width="7" height="180" rx="3.5" opacity=".4"/>
-        <rect x="262" y="330" width="7" height="240" rx="3.5" opacity=".6"/>
-        <rect x="286" y="384" width="7" height="132" rx="3.5" opacity=".4"/>
-        <rect x="310" y="344" width="7" height="212" rx="3.5" opacity=".65"/>
-        <rect x="334" y="398" width="7" height="104" rx="3.5" opacity=".35"/>
-        <rect x="358" y="370" width="7" height="160" rx="3.5" opacity=".5"/>
-        <rect x="382" y="410" width="7" height="80"  rx="3.5" opacity=".3"/>
-      </g>
-      <line x1="50" y1="450" x2="410" y2="450" stroke="#E7D5A3" stroke-opacity=".35"/>
-      <g fill="none" stroke="#E7D5A3" stroke-opacity=".5">
-        <rect x="470" y="388" width="118" height="124"/>
-        <rect x="604" y="388" width="118" height="124"/>
-        <rect x="738" y="388" width="118" height="124"/>
-        <path d="M540 388v124M674 388v124M808 388v124" stroke-opacity=".25"/>
-        <circle cx="529" cy="450" r="9" fill="#B8912E" stroke="none"/>
-        <circle cx="663" cy="450" r="9" fill="#B8912E" stroke="none"/>
-        <circle cx="797" cy="450" r="9" fill="#B8912E" stroke="none"/>
-      </g>
-      <text x="70" y="560" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="30" fill="#E7D5A3" opacity=".85">from voice — to frame.</text>
-      <text x="70" y="620" font-family="Pretendard, sans-serif" font-size="11" letter-spacing="4" fill="#94A3B8">EDIT · MULTI PLATFORM</text>
-    </svg>
-  </div>
-  <div class="story-copy reveal">
-    <span class="kick">02 / THE WORLD OF EDIT</span>
-    <h2>Beyond<br><i>the airwaves.</i></h2>
-    <p>오디오·라이브 방송에서 출발해 YouTube·숏폼·멀티 플랫폼 콘텐츠로 확장합니다. 특정 플랫폼에 종속되지 않는 독자 브랜드를 향해 단계적으로 나아갑니다.</p>
-    <div class="pillrow">
-      <div class="pill2"><b>멀티 플랫폼</b><small>라이브·오디오·영상을 아우르는 유통 구조</small></div>
-      <div class="pill2"><b>포맷 확장</b><small>토크·초대석·합동 프로젝트·숏폼</small></div>
-      <div class="pill2"><b>브랜드 독립성</b><small>플랫폼이 아닌 EDIT 이름으로 축적</small></div>
+<!-- ================= STORY (sticky cinematic) ================= -->
+<section class="story" id="story" aria-label="THE WORLD OF EDIT">
+  <div class="pin">
+    <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div>
+        <div class="kick reveal">02 / THE WORLD OF EDIT</div>
+        <h2 class="title reveal">Beyond<br>the <i>airwaves.</i></h2>
+        <p class="lead reveal d1">오디오·라이브 방송에서 출발해 YouTube·숏폼·멀티 플랫폼 콘텐츠로 확장합니다. 특정 플랫폼에 종속되지 않는 독자 브랜드를 향해 단계적으로 나아갑니다.</p>
+      </div>
+      <div class="stage" id="stage">
+        <div class="slide on" data-i="0">
+          <div class="idx">01 / MULTI-PLATFORM</div>
+          <h3>멀티 플랫폼</h3>
+          <p>라이브·오디오·영상을 아우르는 유통 구조. 하나의 콘텐츠를 여러 접점으로 넓혀 갑니다.</p>
+        </div>
+        <div class="slide" data-i="1">
+          <div class="idx">02 / FORMAT</div>
+          <h3>포맷 확장</h3>
+          <p>토크·초대석·합동 프로젝트·숏폼. 콘텐츠의 형식을 계속 실험하고 다듬습니다.</p>
+        </div>
+        <div class="slide" data-i="2">
+          <div class="idx">03 / INDEPENDENCE</div>
+          <h3>브랜드 독립성</h3>
+          <p>플랫폼이 아닌 EDIT 이름으로 축적합니다. 어떤 채널에서도 같은 취향과 톤을 유지합니다.</p>
+        </div>
+        <div class="steps" id="steps" role="tablist" aria-label="성장 방향">
+          <button class="on" data-go="0" role="tab"><b>01</b>멀티 플랫폼</button>
+          <button data-go="1" role="tab"><b>02</b>포맷 확장</button>
+          <button data-go="2" role="tab"><b>03</b>브랜드 독립성</button>
+        </div>
+      </div>
     </div>
-    <a class="cta" href="#values">우리의 가치 ↗</a>
   </div>
 </section>
 
-<!-- ============ 03 VALUES ============ -->
-<section class="values" id="values">
-  <span class="kick reveal">03 / CORE VALUES</span>
+<!-- ================= VALUES ================= -->
+<section id="values">
+  <div class="kick reveal">03 / CORE VALUES</div>
   <h2 class="reveal">Four little <i>beliefs.</i></h2>
-  <p class="lead reveal">서로 다른 취향과 색을 인정하는 팀 문화에서 시작합니다. 카드를 눌러 자세히 살펴보세요.</p>
-  <div class="artgrid reveal">
-    <button class="cardbtn" type="button" data-kind="value" data-idx="0">
-      <span class="card-art v1"><span class="art-no">01</span><span class="art-word">Respect.</span><span class="art-tag">RESPECT</span></span>
-      <small>01 / RESPECT</small><p>개성 존중</p><span class="more">눌러서 보기 ↗</span>
-    </button>
-    <button class="cardbtn" type="button" data-kind="value" data-idx="1">
-      <span class="card-art v2"><span class="art-no">02</span><span class="art-word">Together.</span><span class="art-tag">COLLABORATION</span></span>
-      <small>02 / COLLABORATION</small><p>협업 창작</p><span class="more">눌러서 보기 ↗</span>
-    </button>
-    <button class="cardbtn" type="button" data-kind="value" data-idx="2">
-      <span class="card-art v3"><span class="art-no">03</span><span class="art-word">Refine.</span><span class="art-tag">MODERN &amp; REFINED</span></span>
-      <small>03 / MODERN &amp; REFINED</small><p>현대적 세련</p><span class="more">눌러서 보기 ↗</span>
-    </button>
-    <button class="cardbtn" type="button" data-kind="value" data-idx="3">
-      <span class="card-art v4"><span class="art-no">04</span><span class="art-word">Freedom.</span><span class="art-tag">FREEDOM &amp; RESPONSIBILITY</span></span>
-      <small>04 / FREEDOM &amp; RESPONSIBILITY</small><p>자유와 책임</p><span class="more">눌러서 보기 ↗</span>
-    </button>
+  <p class="lead reveal d1">서로 다른 취향과 색을 인정하는 팀 문화에서 시작합니다. 카드를 눌러 자세히 살펴보세요.</p>
+  <div class="values-grid">
+    <button class="card val reveal" data-val><div><div class="no">01</div><h3><em>RESPECT</em>개성 존중</h3></div><div><p>서로 다른 취향과 색을 인정하는 팀 문화에서 시작합니다.</p><div class="open">눌러서 보기 ↗</div><div class="more">각자의 활동명·개인 방송·취향을 존중하고, EDIT의 방식은 협의로 정합니다.</div></div></button>
+    <button class="card val reveal d1" data-val><div><div class="no">02</div><h3><em>COLLABORATION</em>협업 창작</h3></div><div><p>혼자 고민하던 기획과 제작을 나누어 함께 완성도를 높입니다.</p><div class="open">눌러서 보기 ↗</div><div class="more">합동 프로젝트와 교차 출연으로 서로의 콘텐츠와 노출을 넓힙니다.</div></div></button>
+    <button class="card val reveal d2" data-val><div><div class="no">03</div><h3><em>MODERN &amp; REFINED</em>현대적 세련</h3></div><div><p>현대적이고 세련된 스타일로 브랜드와 콘텐츠의 완성도를 지향합니다.</p><div class="open">눌러서 보기 ↗</div><div class="more">디자인·표기·음성·영상 전반에서 일관된 톤과 절제된 표현을 유지합니다.</div></div></button>
+    <button class="card val reveal d3" data-val><div><div class="no">04</div><h3><em>FREEDOM &amp; RESPONSIBILITY</em>자유와 책임</h3></div><div><p>개인의 자율성은 존중하고, 함께한 일에는 책임을 다합니다.</p><div class="open">눌러서 보기 ↗</div><div class="more">일정·역할·수익 기준은 활동 전 사전 합의로 명확히 정하며, 강압적 의무나 강제 독점 조건은 두지 않습니다.</div></div></button>
   </div>
 </section>
 
-<!-- ============ 04 ROLES ============ -->
-<section class="roles" id="roles">
-  <div class="split">
-    <div class="frame reveal">
-      <div class="roleframe" aria-live="polite">
-        <div class="rp-top">
-          <div><div class="rp-no" id="rpNo">01</div><div class="rp-en" id="rpEn">BROADCAST</div></div>
-          <span class="kick" style="color:var(--gold-l)">OPEN ROLE</span>
-        </div>
-        <div>
-          <h3 class="rp-title" id="rpTitle">방송 진행 DJ·BJ</h3>
-          <p class="rp-lead" id="rpLead">라이브·토크·초대석을 진행합니다.</p>
-          <p class="rp-desc" id="rpDesc">자연스럽고 편안한 대화 중심의 진행을 지향합니다.</p>
-          <ul class="rp-list" id="rpList">
-            <li>라이브 방송 진행</li>
-            <li>토크 · 초대석 포맷 운영</li>
-            <li>합동 프로젝트 교차 출연</li>
-          </ul>
-        </div>
-      </div>
+<!-- ================= ROLES ================= -->
+<section id="roles">
+  <div class="kick reveal">04 / OPEN ROLES</div>
+  <h2 class="reveal">Four ways <i>to edit.</i></h2>
+  <p class="lead reveal d1">오늘은 어떤 역할로 함께해볼까요? 직책이 아닌 역할(기능) 중심으로 유연하게 운영합니다.</p>
+  <div class="tabs reveal" role="tablist" aria-label="모집 분야 선택">
+    <button class="tab on" data-role="0"><b>01</b>방송 진행 DJ·BJ</button>
+    <button class="tab" data-role="1"><b>02</b>콘텐츠 기획</button>
+    <button class="tab" data-role="2"><b>03</b>소통 · 커뮤니티</button>
+    <button class="tab" data-role="3"><b>04</b>기술지원</button>
+  </div>
+  <div class="panels reveal">
+    <div class="panel on" data-panel="0">
+      <div><div class="role-l">OPEN ROLE · 01</div><h3>방송 진행 DJ·BJ</h3><p>라이브·토크·초대석을 진행합니다. 자연스럽고 편안한 대화 중심의 진행을 지향합니다.</p>
+        <ul><li>라이브 방송 진행</li><li>토크 · 초대석 포맷 운영</li><li>합동 프로젝트 교차 출연</li></ul></div>
+      <div class="side-note">조직 방향은 총괄 디렉팅, 일정과 실무는 부총괄·운영이 맡습니다. 각 기능은 프로젝트 단위로 협업합니다.</div>
     </div>
-    <div class="reveal">
-      <span class="kick">04 / OPEN ROLES</span>
-      <h2>Four ways<br><i>to edit.</i></h2>
-      <p class="lead">오늘은 어떤 역할로 함께해볼까요?<br>직책이 아닌 역할(기능) 중심으로 유연하게 운영합니다.</p>
-      <div class="choices" role="group" aria-label="모집 분야 선택">
-        <button class="active" type="button" data-role="0"><small>01</small>방송 진행 DJ·BJ</button>
-        <button type="button" data-role="1"><small>02</small>콘텐츠 기획</button>
-        <button type="button" data-role="2"><small>03</small>소통 · 커뮤니티</button>
-        <button type="button" data-role="3"><small>04</small>기술지원</button>
-      </div>
-      <p class="role-note">조직 방향은 <b>총괄 디렉팅</b>, 일정과 실무는 <b>부총괄·운영</b>이 맡습니다. 각 기능은 프로젝트 단위로 협업합니다.</p>
+    <div class="panel" data-panel="1">
+      <div><div class="role-l">OPEN ROLE · 02</div><h3>콘텐츠 기획</h3><p>콘텐츠의 포맷과 흐름을 설계하고, 공동 제작을 이끕니다.</p>
+        <ul><li>시리즈 · 토크 포맷 기획</li><li>회차 구성과 대본 방향</li><li>합동 프로젝트 설계</li></ul></div>
+      <div class="side-note">기획은 프로젝트 단위로 진행되며, 역할의 범위는 참여자의 여건과 협의로 정합니다.</div>
+    </div>
+    <div class="panel" data-panel="2">
+      <div><div class="role-l">OPEN ROLE · 03</div><h3>소통 · 커뮤니티</h3><p>청취자·시청자와의 접점을 만들고 커뮤니티를 운영합니다.</p>
+        <ul><li>채팅 · 댓글 · 소셜 소통</li><li>합동 이벤트 · 공지 운영</li><li>팬 참여형 코너 기획</li></ul></div>
+      <div class="side-note">소통 채널은 EDIT의 공식 콘텐츠와 분리되지 않게, 일관된 톤으로 운영합니다.</div>
+    </div>
+    <div class="panel" data-panel="3">
+      <div><div class="role-l">OPEN ROLE · 04</div><h3>기술지원</h3><p>믹싱·일러스트·영상 편집 등 제작의 기술 파트를 지원합니다.</p>
+        <ul><li>믹싱 · 음성 후반 작업</li><li>일러스트 · 그래픽</li><li>영상 편집 · 숏폼 컷</li></ul></div>
+      <div class="side-note">기술지원은 프로젝트 단위로 협업하며, 지원 범위는 협의로 정합니다.</div>
     </div>
   </div>
 </section>
 
-<!-- ============ 05 ROADMAP ============ -->
-<section class="roadmap" id="roadmap">
-  <span class="kick reveal">05 / GROWTH ROADMAP</span>
+<!-- ================= PIPELINE SIMULATOR ================= -->
+<section id="pipeline">
+  <div class="kick reveal">05 / HOW EDIT WORKS</div>
+  <h2 class="reveal">Inside the <i>edit.</i></h2>
+  <p class="lead reveal d1">방송과 콘텐츠는 하나의 파이프라인처럼 움직입니다. 단계를 눌러 EDIT의 작업 흐름을 살펴보세요.</p>
+  <div class="pipe reveal" id="pipe">
+    <div class="flow">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path id="s0" d="M12.5,50 L37.5,50" vector-effect="non-scaling-stroke"/>
+        <path id="s1" d="M37.5,50 L62.5,50" vector-effect="non-scaling-stroke"/>
+        <path id="s2" d="M62.5,50 L87.5,50" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <button class="node on" data-node="0"><span class="n">01 / PLAN</span><b>기획</b><small>포맷과 공동 제작 구조 설계</small></button>
+      <button class="node" data-node="1"><span class="n">02 / EDIT</span><b>편집</b><small>믹싱 · 일러스트 · 영상 편집</small></button>
+      <button class="node" data-node="2"><span class="n">03 / BRAND</span><b>브랜딩</b><small>채널 방향성과 개성 정리</small></button>
+      <button class="node" data-node="3"><span class="n">04 / GROW</span><b>수익화 확장</b><small>광고 · 협업 · 이벤트 · 굿즈</small></button>
+    </div>
+    <div class="out">
+      <div class="k" id="pipeK">01</div>
+      <div><h4 id="pipeT">기획 — 공동 제작의 출발점</h4><p id="pipeP">관심 분야와 취향을 확인하고, 토크·초대석·합동 프로젝트 등 콘텐츠 포맷을 함께 설계합니다. 기획 부담을 나누는 것이 EDIT의 출발점입니다.</p><div class="mini" id="pipeM">키워드: 포맷 설계 · 공동 제작 · 역할 협의</div>
+        <a class="btn" style="margin-top:18px" href="https://open.kakao.com/o/sRyVoMBg" target="_blank" rel="noopener noreferrer">이 흐름으로 함께하기 — 가입·협업 문의 <i>↗</i></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section id="roadmap">
+  <div class="kick reveal">06 / GROWTH ROADMAP</div>
   <h2 class="reveal">Four <i>phases.</i></h2>
-  <p class="lead reveal">오디오·라이브 방송에서 출발해 단계적으로 확장합니다.</p>
-  <div class="timeline reveal">
-    <div class="phase">
-      <div class="ph">PHASE 1</div><div class="dot">1</div>
-      <b>기반 구축</b><p>핵심 포맷을 정립하고 역할별 협업 체계를 구축합니다.</p>
-    </div>
-    <div class="phase">
-      <div class="ph">PHASE 2</div><div class="dot">2</div>
-      <b>콘텐츠·채널 확장</b><p>YouTube·숏폼·클립으로 채널과 유통을 넓힙니다.</p>
-    </div>
-    <div class="phase">
-      <div class="ph">PHASE 3</div><div class="dot">3</div>
-      <b>브랜드·수익 다각화</b><p>스폰서십·굿즈·합동 이벤트·브랜드 협업을 단계별로 협의합니다.</p>
-    </div>
-    <div class="phase">
-      <div class="ph">PHASE 4</div><div class="dot">4</div>
-      <b>독자 IP·정규 라인업</b><p>정규 시리즈와 독자 포맷 IP, 상시 라인업을 운영합니다.</p>
-    </div>
+  <p class="lead reveal d1">오디오·라이브 방송에서 출발해 단계적으로 확장합니다.</p>
+  <div class="road">
+    <div class="card ph reveal" data-tilt><div class="tag">PHASE 1</div><div class="big">1</div><h3>기반 구축</h3><p>핵심 포맷을 정립하고 역할별 협업 체계를 구축합니다.</p></div>
+    <div class="card ph reveal d1" data-tilt><div class="tag">PHASE 2</div><div class="big">2</div><h3>콘텐츠·채널 확장</h3><p>YouTube·숏폼·클립으로 채널과 유통을 넓힙니다.</p></div>
+    <div class="card ph reveal d2" data-tilt><div class="tag">PHASE 3</div><div class="big">3</div><h3>브랜드·수익 다각화</h3><p>스폰서십·굿즈·합동 이벤트·브랜드 협업을 단계별로 협의합니다.</p></div>
+    <div class="card ph reveal d3" data-tilt><div class="tag">PHASE 4</div><div class="big">4</div><h3>독자 IP·정규 라인업</h3><p>정규 시리즈와 독자 포맷 IP, 상시 라인업을 운영합니다.</p></div>
   </div>
-  <div class="quote reveal">
-    <span class="kick">성장의 우선순위</span>
-    <b>콘텐츠의 질 · 창작자의 자율성 · 지속 가능한 구조</b>
-  </div>
+  <p class="note reveal">성장의 우선순위 — 콘텐츠의 질 · 창작자의 자율성 · 지속 가능한 구조</p>
 </section>
 
-<!-- ============ 06 ARCHIVE ============ -->
-<section class="archive" id="archive">
-  <span class="kick reveal">06 / CONTENT ARCHIVE</span>
+<!-- ================= ARCHIVE ================= -->
+<section id="archive">
+  <div class="kick reveal">07 / CONTENT ARCHIVE</div>
   <h2 class="reveal">Our little <i>lineup.</i></h2>
-  <p class="lead reveal">토크·초대석부터 합동 프로젝트까지, EDIT이 만드는 콘텐츠입니다. 카드를 눌러 자세히 살펴보세요.</p>
-  <div class="artgrid reveal">
-    <button class="cardbtn" type="button" data-kind="archive" data-idx="0">
-      <span class="card-art v2"><span class="art-no">01</span><span class="art-word">Talk.</span><span class="art-tag">TALK · GUEST</span></span>
-      <small>01 / TALK · GUEST</small><p>토크 · 초대석 포맷</p><span class="more">눌러서 보기 ↗</span>
-    </button>
-    <button class="cardbtn" type="button" data-kind="archive" data-idx="1">
-      <span class="card-art v1"><span class="art-no">02</span><span class="art-word">Together.</span><span class="art-tag">COLLAB PROJECT</span></span>
-      <small>02 / COLLAB PROJECT</small><p>합동 프로젝트</p><span class="more">눌러서 보기 ↗</span>
-    </button>
-    <button class="cardbtn" type="button" data-kind="archive" data-idx="2">
-      <span class="card-art v4"><span class="art-no">03</span><span class="art-word">Series.</span><span class="art-tag">AUDIO · VIDEO</span></span>
-      <small>03 / AUDIO · VIDEO</small><p>오디오 · 영상 시리즈</p><span class="more">눌러서 보기 ↗</span>
-    </button>
-    <button class="cardbtn" type="button" data-kind="archive" data-idx="3">
-      <span class="card-art v3"><span class="art-no">04</span><span class="art-word">We are EDIT.</span><span class="art-tag">ANNIVERSARY</span></span>
-      <small>04 / ANNIVERSARY</small><p>창립 기념 콘텐츠</p><span class="more">눌러서 보기 ↗</span>
-    </button>
+  <p class="lead reveal d1">토크·초대석부터 합동 프로젝트까지, EDIT이 만드는 콘텐츠입니다.</p>
+  <div class="arch">
+    <div class="card arc reveal" data-tilt><div class="no">01</div><div><span>TALK · GUEST</span><h3>Talk.</h3><p>토크 · 초대석 포맷</p></div></div>
+    <div class="card arc reveal d1" data-tilt><div class="no">02</div><div><span>COLLAB PROJECT</span><h3>Together.</h3><p>합동 프로젝트</p></div></div>
+    <div class="card arc reveal d2" data-tilt><div class="no">03</div><div><span>AUDIO · VIDEO</span><h3>Series.</h3><p>오디오 · 영상 시리즈</p></div></div>
+    <div class="card arc reveal d3" data-tilt><div class="no">04</div><div><span>ANNIVERSARY</span><h3>We are EDIT.</h3><p>창립 기념 콘텐츠</p></div></div>
   </div>
-
-  <div class="revenue reveal">
-    <span class="kick">REVENUE &amp; GROWTH MODEL</span>
-    <h3>Five <i>streams.</i></h3>
+  <div style="margin-top:46px" class="reveal">
+    <div class="kick">REVENUE &amp; GROWTH MODEL</div>
+    <h3 style="font-size:clamp(28px,3.4vw,46px);margin:14px 0 6px">Five <i style="font-style:italic;color:var(--gold-l)">streams.</i></h3>
     <div class="streams">
-      <div class="stream"><b>콘텐츠 광고</b><small>영상 · 오디오</small></div>
-      <div class="stream"><b>스폰서십</b><small>시리즈 협찬</small></div>
-      <div class="stream"><b>굿즈</b><small>브랜드 상품</small></div>
-      <div class="stream"><b>합동 이벤트</b><small>공동 기획</small></div>
-      <div class="stream"><b>브랜드 협업</b><small>제휴 콘텐츠</small></div>
+      <span class="stream"><b>콘텐츠 광고</b> · 영상 · 오디오</span>
+      <span class="stream"><b>스폰서십</b> · 시리즈 협찬</span>
+      <span class="stream"><b>굿즈</b> · 브랜드 상품</span>
+      <span class="stream"><b>합동 이벤트</b> · 공동 기획</span>
+      <span class="stream"><b>브랜드 협업</b> · 제휴 콘텐츠</span>
     </div>
-    <ul class="rules">
-      <li>모든 수익 모델은 콘텐츠가 쌓이는 순서에 맞춰 추후 단계별 적용 및 협의로 정합니다.</li>
-      <li>매출 규모·비중·시점 등은 미확정이며, 추정 수치를 기재하지 않습니다.</li>
-      <li>사업자 등록·법인 형태·계약 구조 등은 추후 협의 사항으로 남겨 둡니다.</li>
-    </ul>
+    <div class="disc">
+      <div>— 모든 수익 모델은 콘텐츠가 쌓이는 순서에 맞춰 추후 단계별 적용 및 협의로 정합니다.</div>
+      <div>— 매출 규모·비중·시점 등은 미확정이며, 추정 수치를 기재하지 않습니다.</div>
+      <div>— 사업자 등록·법인 형태·계약 구조 등은 추후 협의 사항으로 남겨 둡니다.</div>
+    </div>
   </div>
 </section>
 
-<!-- ============ 07 JOIN ============ -->
-<section class="join" id="join">
-  <div class="split">
-    <div class="reveal">
-      <span class="kick">07 / JOIN EDIT</span>
-      <h2>A little guide<br><i>for you.</i></h2>
-      <p style="font-weight:700;color:var(--navy);font-size:17px;margin-bottom:6px">DJ · BJ 가입 제안</p>
-      <p class="lead">함께 콘텐츠를 만들 창작자를 기다립니다. 혼자 고민하던 기획과 제작을 나누고, 함께 완성도를 높여보세요.</p>
-      <div class="benefits">
-        <div class="benefit"><div class="no">01</div><b>공동 제작</b><p>기획·구성의 부담을 나누고, 함께 완성도를 높입니다.</p></div>
-        <div class="benefit"><div class="no">02</div><b>수익 증대 컨설팅</b><p>채널 방향성과 콘텐츠 구성, 수익화 전략을 함께 점검하고 성장 방안을 제안합니다.</p></div>
-        <div class="benefit"><div class="no">03</div><b>상호 성장</b><p>합동 콘텐츠와 교차 출연으로 서로의 노출을 넓힙니다.</p></div>
-        <div class="benefit"><div class="no">04</div><b>자율성 존중</b><p>개인 방송과 개성은 그대로, 가능한 만큼 유연하게 참여합니다.</p></div>
-      </div>
-    </div>
+<!-- ================= JOIN ================= -->
+<section id="join">
+  <div class="kick reveal">08 / JOIN EDIT</div>
+  <h2 class="reveal">A little guide <i>for you.</i></h2>
+  <p class="lead reveal d1">DJ · BJ 가입 제안 — 함께 콘텐츠를 만들 창작자를 기다립니다. 혼자 고민하던 기획과 제작을 나누고, 함께 완성도를 높여보세요.</p>
+  <div class="join-grid">
+    <div class="card jcard reveal" data-tilt><div class="no">01</div><h3>공동 제작</h3><p>기획·구성의 부담을 나누고, 함께 완성도를 높입니다.</p></div>
+    <div class="card jcard reveal d1" data-tilt><div class="no">02</div><h3>수익 증대 컨설팅</h3><p>채널 방향성과 콘텐츠 구성, 수익화 전략을 함께 점검하고 성장 방안을 제안합니다.</p></div>
+    <div class="card jcard reveal d2" data-tilt><div class="no">03</div><h3>상호 성장</h3><p>합동 콘텐츠와 교차 출연으로 서로의 노출을 넓힙니다.</p></div>
+    <div class="card jcard reveal d3" data-tilt><div class="no">04</div><h3>자율성 존중</h3><p>개인 방송과 개성은 그대로, 가능한 만큼 유연하게 참여합니다.</p></div>
 
-    <div class="gift-card reveal">
-      <div class="gift-art" aria-hidden="true">
-        <span class="ga-mark">✦ &nbsp;OFFICIAL PROPOSAL&nbsp; ✦</span>
-        <span class="ga-word">EDIT</span>
-        <span class="ga-sub">BRAND IDENTITY · BUSINESS PLAN · JOIN PROPOSAL</span>
+    <div class="proposal reveal">
+      <div>
+        <div class="k">✦ OFFICIAL PROPOSAL ✦</div>
+        <h3>EDIT 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</h3>
+        <div class="sub">Brand Identity · Business Plan · Join Proposal · 2026 – 2027</div>
+        <p class="small">PDF 8 pages · 무료 열람 — 대외 배포용 공식 안내서. 사이트를 떠나지 않고 바로 미리보기 하거나 다운로드할 수 있습니다.</p>
+        <div class="ctas" style="margin-top:22px">
+          <a class="btn gold" href="https://open.kakao.com/o/sRyVoMBg" target="_blank" rel="noopener noreferrer">가입·협업 문의 <i>↗</i></a>
+          <button class="btn" data-open-pdf>사이트 내 미리보기 <i>↗</i></button>
+          <a class="btn" href="/EDIT_Official_Proposal_2026.pdf" download>PDF 다운로드 <i>↓</i></a>
+          <a class="btn" href="/proposal.html" target="_blank" rel="noopener">웹 버전 전체 보기 <i>↗</i></a>
+        </div>
       </div>
-      <span class="kick">2026 – 2027 · OFFICIAL PROPOSAL</span>
-      <h3>EDIT 공식 소개서 · 사업계획서 · DJ/BJ 가입 제안서</h3>
-      <p class="small">Brand Identity · Business Plan · Join Proposal</p>
-      <p class="small">PDF 8 pages · 무료 열람</p>
-      <div class="gift-buttons">
-        <a class="cta" href="./EDIT_Official_Proposal_2026.pdf" download>제안서 PDF 다운로드 ↓</a>
-        <a class="cta" href="./proposal.html" target="_blank" rel="noopener">제안서 전체 보기 ↗</a>
+      <div class="pcta">
+        <div class="card" style="padding:22px"><div class="lbl">QUICK BRIEF</div><p style="margin-top:8px;font-size:13.5px">제안서 요약을 텍스트로 복사해 협의·공유에 바로 쓸 수 있습니다.</p><button class="btn" id="copyBrief" style="margin-top:16px;width:100%;justify-content:space-between">브리프 복사 <i>⧉</i></button></div>
+        <div class="card" style="padding:22px"><div class="lbl">FORMAT</div><p style="margin-top:8px;font-size:13.5px">8페이지 · PDF · 웹 버전 동일 콘텐츠 · 무료 열람</p></div>
       </div>
-      <p class="gift-note">대외 배포용 공식 안내서 · 2026–2027</p>
-      <details>
-        <summary>4단계 합류 절차</summary>
-        <ol>
-          <li><b>01 지원 / 문의</b> — 관심 분야와 활동 이력을 간단히 전달합니다.</li>
-          <li><b>02 캐주얼 인터뷰</b> — 서로의 방향과 취향을 편하게 확인합니다.</li>
-          <li><b>03 역할·조건 협의 및 온보딩</b> — 역할·조건·수익 기준을 문서로 합의합니다.</li>
-          <li><b>04 첫 프로젝트 합류</b> — 합동 콘텐츠나 소규모 프로젝트로 시작합니다.</li>
-        </ol>
-      </details>
-      <details>
-        <summary>지원 안내 체크리스트</summary>
-        <ul>
-          <li>활동명(닉네임)과 주로 다루는 분야</li>
-          <li>주당 활동 가능 시간대와 희망 역할</li>
-          <li>개인 방송·다른 활동 병행 여부</li>
-          <li>방송·영상·디자인 포트폴리오 링크 (있을 경우)</li>
-          <li>활용 가능한 툴 또는 지원 희망 분야</li>
-          <li>궁금한 점 또는 제안하고 싶은 기획</li>
-        </ul>
-      </details>
-      <details>
-        <summary>협업 조건 및 운영 원칙</summary>
-        <ol>
-          <li><b>개별 활동의 자율성 존중</b> — EDIT 활동과 개인 방송·다른 플랫폼 활동은 병행할 수 있으며, 일정은 서로 협의해 조율합니다.</li>
-          <li><b>사전 합의 후 확정</b> — 수익 배분·저작권·권리 기준은 활동 전 사전 합의서와 협의로 명확히 정합니다.</li>
-          <li><b>비속·강압적 계약 없음</b> — 일방적 의무나 강제 독점 조건을 두지 않으며, 동의하지 않은 조건은 요구하지 않습니다.</li>
-        </ol>
-      </details>
     </div>
   </div>
 
-  <div class="tablewrap reveal">
-    <span class="kick">WHY EDIT</span>
-    <h3>혼자 방송할 때, <i>EDIT와 함께할 때.</i></h3>
-    <table class="compare">
-      <thead><tr><th style="width:20%">구분</th><th style="width:38%">혼자 방송할 때</th><th>EDIT와 함께할 때</th></tr></thead>
+  <div class="two">
+    <div class="card reveal"><div class="lbl">4단계 합류 절차</div>
+      <ul class="steps4">
+        <li><b class="n">01</b><span><b class="t">지원 / 문의</b>관심 분야와 활동 이력을 간단히 전달합니다.</span></li>
+        <li><b class="n">02</b><span><b class="t">캐주얼 인터뷰</b>서로의 방향과 취향을 편하게 확인합니다.</span></li>
+        <li><b class="n">03</b><span><b class="t">역할·조건 협의 및 온보딩</b>역할·조건·수익 기준을 문서로 합의합니다.</span></li>
+        <li><b class="n">04</b><span><b class="t">첫 프로젝트 합류</b>합동 콘텐츠나 소규모 프로젝트로 시작합니다.</span></li>
+      </ul></div>
+    <div class="card reveal d1"><div class="lbl">지원 안내 체크리스트</div>
+      <ul class="check">
+        <li>활동명(닉네임)과 주로 다루는 분야</li><li>주당 활동 가능 시간대와 희망 역할</li>
+        <li>개인 방송·다른 활동 병행 여부</li><li>방송·영상·디자인 포트폴리오 링크 (있을 경우)</li>
+        <li>활용 가능한 툴 또는 지원 희망 분야</li><li>궁금한 점 또는 제안하고 싶은 기획</li>
+      </ul></div>
+  </div>
+  <div class="card reveal" style="margin-top:14px"><div class="lbl">협업 조건 및 운영 원칙</div>
+    <ul class="rules" style="margin-top:14px">
+      <li><b style="color:var(--ink)">개별 활동의 자율성 존중</b> — EDIT 활동과 개인 방송·다른 플랫폼 활동은 병행할 수 있으며, 일정은 서로 협의해 조율합니다.</li>
+      <li><b style="color:var(--ink)">사전 합의 후 확정</b> — 수익 배분·저작권·권리 기준은 활동 전 사전 합의서와 협의로 명확히 정합니다.</li>
+      <li><b style="color:var(--ink)">비속·강압적 계약 없음</b> — 일방적 의무나 강제 독점 조건을 두지 않으며, 동의하지 않은 조건은 요구하지 않습니다.</li>
+    </ul></div>
+
+  <div class="reveal" style="margin-top:36px">
+    <div class="lbl" style="font-size:10px;letter-spacing:.24em;color:var(--gold);font-weight:700">WHY EDIT</div>
+    <h3 style="font-size:clamp(26px,3.2vw,44px);margin:12px 0 0">혼자 방송할 때, <i style="font-style:italic;color:var(--gold-l)">EDIT와 함께할 때.</i></h3>
+    <div style="overflow-x:auto">
+    <table class="why">
+      <thead><tr><th>구분</th><th>혼자 방송할 때</th><th>EDIT와 함께할 때</th></tr></thead>
       <tbody>
         <tr><td>기획 부담</td><td>모든 기획을 혼자 고민</td><td>기획·포맷을 함께 나누는 공동 설계</td></tr>
         <tr><td>제작·기술지원</td><td>장비·믹싱·디자인을 직접 해결</td><td>믹싱·일러스트·편집 기술지원 협업</td></tr>
@@ -702,161 +621,257 @@ footer b{color:var(--gold-l);font-weight:600}
         <tr><td>장기 커리어 확장</td><td>활동 범위 확장에 한계</td><td>방송·영상·기획·기술로 역할 확장</td></tr>
       </tbody>
     </table>
-  </div>
-</section>
-
-<!-- ============ 08 FAQ ============ -->
-<section class="faq" id="faq">
-  <span class="kick reveal">08 / FAQ &amp; OUR WORLD</span>
-  <h2 class="reveal">Good to <i>know.</i></h2>
-  <p class="lead reveal">자주 묻는 질문을 모았습니다. 질문을 눌러 답변을 확인하세요.</p>
-
-  <div class="faqlist reveal">
-    <details class="faqitem">
-      <summary><span class="qbadge">Q</span>1. 개인 방송을 계속해도 되나요?</summary>
-      <div class="ans">네. 개별 활동의 자율성을 존중하며, EDIT 활동과 개인 방송·다른 플랫폼 활동을 병행할 수 있습니다.</div>
-    </details>
-    <details class="faqitem">
-      <summary><span class="qbadge">Q</span>2. 특정 플랫폼 전용인가요?</summary>
-      <div class="ans">아닙니다. 오디오·라이브 방송을 기반으로 YouTube·숏폼 등 멀티 플랫폼 콘텐츠를 지향합니다.</div>
-    </details>
-    <details class="faqitem">
-      <summary><span class="qbadge">Q</span>3. 편집·기술지원은 어디까지 받을 수 있나요?</summary>
-      <div class="ans">믹싱·일러스트·영상 편집 등 기술지원 파트와 프로젝트 단위로 협업하며, 지원 범위는 협의로 정합니다.</div>
-    </details>
-    <details class="faqitem">
-      <summary><span class="qbadge">Q</span>4. 활동 강도나 의무가 정해져 있나요?</summary>
-      <div class="ans">고정된 의무나 최소 할당을 두지 않으며, 참여 가능한 일정과 역할에 맞춰 협의합니다.</div>
-    </details>
-    <details class="faqitem">
-      <summary><span class="qbadge">Q</span>5. 수익 배분·계약(법인) 상태는 어떻게 되나요?</summary>
-      <div class="ans">수익 배분·저작권·권리 기준은 사전 합의서와 협의로 확정합니다. 매출 규모·법인 형태 등은 추후 단계별 협의 사항입니다.</div>
-    </details>
-    <details class="faqitem">
-      <summary><span class="qbadge">Q</span>6. 탈퇴·휴식은 자유롭나요?</summary>
-      <div class="ans">휴식과 탈퇴는 언제든 요청할 수 있으며, 진행 중인 프로젝트의 마무리 범위만 서로 조율합니다.</div>
-    </details>
-  </div>
-
-  <div class="notice reveal">본 문서는 EDIT 대외 안내용 공식 제안서이며,<br>세부 계약·수익 배분·일정은 개별 협의 후 확정됩니다.</div>
-
-  <div class="world reveal">
-    <div class="split">
-      <div>
-        <span class="kick">OUR LITTLE WORLD</span>
-        <h2 style="font-size:clamp(38px,5vw,80px)">See you again, <i>creator.</i></h2>
-        <p class="lead">EDIT의 이야기는 계속됩니다.</p>
-        <div class="wlinks">
-          <a href="./EDIT_Official_Proposal_2026.pdf" download>공식 제안서 PDF <span>↓</span></a>
-          <a href="#join">가입 안내 <span>↗</span></a>
-          <a href="#about">브랜드 소개 <span>↗</span></a>
-        </div>
-      </div>
-      <div class="frame">
-        <div class="world-art">
-          <span class="wa-kick">EDIT — SINCE 11.10</span>
-          <p class="wa-quote">“<i>Different tastes,</i><br>one edit.”</p>
-          <p class="wa-quote" style="font-size:15px;color:#B6C2D6;margin-top:10px">개성을 편집해 하나의 콘텐츠로.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="kick reveal">09 / FAQ &amp; OUR WORLD</div>
+  <h2 class="reveal">Good to <i>know.</i></h2>
+  <p class="lead reveal d1">자주 묻는 질문을 모았습니다. 질문을 눌러 답변을 확인하세요.</p>
+  <div class="faq reveal">
+    <details><summary><span class="q">Q1</span>개인 방송을 계속해도 되나요?<span class="plus">+</span></summary><div class="a">네. 개별 활동의 자율성을 존중하며, EDIT 활동과 개인 방송·다른 플랫폼 활동을 병행할 수 있습니다.</div></details>
+    <details><summary><span class="q">Q2</span>특정 플랫폼 전용인가요?<span class="plus">+</span></summary><div class="a">아닙니다. 오디오·라이브 방송을 기반으로 YouTube·숏폼 등 멀티 플랫폼 콘텐츠를 지향합니다.</div></details>
+    <details><summary><span class="q">Q3</span>편집·기술지원은 어디까지 받을 수 있나요?<span class="plus">+</span></summary><div class="a">믹싱·일러스트·영상 편집 등 기술지원 파트와 프로젝트 단위로 협업하며, 지원 범위는 협의로 정합니다.</div></details>
+    <details><summary><span class="q">Q4</span>활동 강도나 의무가 정해져 있나요?<span class="plus">+</span></summary><div class="a">고정된 의무나 최소 할당을 두지 않으며, 참여 가능한 일정과 역할에 맞춰 협의합니다.</div></details>
+    <details><summary><span class="q">Q5</span>수익 배분·계약(법인) 상태는 어떻게 되나요?<span class="plus">+</span></summary><div class="a">수익 배분·저작권·권리 기준은 사전 합의서와 협의로 확정합니다. 매출 규모·법인 형태 등은 추후 단계별 협의 사항입니다.</div></details>
+    <details><summary><span class="q">Q6</span>탈퇴·휴식은 자유롭나요?<span class="plus">+</span></summary><div class="a">휴식과 탈퇴는 언제든 요청할 수 있으며, 진행 중인 프로젝트의 마무리 범위만 서로 조율합니다.</div></details>
+  </div>
+  <p class="note reveal" style="margin-top:26px">본 문서는 EDIT 대외 안내용 공식 제안서이며, 세부 계약·수익 배분·일정은 개별 협의 후 확정됩니다.</p>
+</section>
 </main>
 
-<footer>
-  © 2026 <b>EDIT</b> · CREATOR &amp; ENTERTAINMENT ORGANIZATION · 당신의 취향을 수정해드릴 편집자들의 모임
+<footer id="world">
+  <div class="kick reveal">OUR LITTLE WORLD</div>
+  <h2 class="reveal">See you again, <i>creator.</i></h2>
+  <p class="lead reveal d1">EDIT의 이야기는 계속됩니다.</p>
+  <div class="foot-cta reveal d2">
+    <a class="btn gold" href="https://open.kakao.com/o/sRyVoMBg" target="_blank" rel="noopener noreferrer">가입·협업 문의 <i>↗</i></a>
+    <button class="btn" data-open-pdf>공식 제안서 미리보기 <i>↓</i></button>
+    <a class="btn" href="/proposal.html" target="_blank" rel="noopener">제안서 웹 버전 <i>↗</i></a>
+    <a class="btn" href="#join">가입 안내 <i>↗</i></a>
+    <a class="btn" href="#about">브랜드 소개 <i>↗</i></a>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 EDIT · CREATOR &amp; ENTERTAINMENT ORGANIZATION</span>
+    <span>당신의 취향을 수정해드릴 편집자들의 모임</span>
+  </div>
 </footer>
 
-<!-- lightbox dialog -->
-<dialog id="light" aria-label="상세 보기">
-  <div class="dlg-head">
-    <div><span class="kick" id="dlgKick">EDIT</span><h3 id="dlgTitle">—</h3></div>
-    <button class="dlg-close" type="button" aria-label="닫기" id="dlgClose">✕</button>
+<!-- PDF viewer drawer -->
+<div id="drawer" role="dialog" aria-modal="true" aria-label="EDIT 공식 제안서 미리보기">
+  <div class="veil" data-close></div>
+  <div class="panel">
+    <div class="top">
+      <b>EDIT 공식 제안서 · 2026–2027 (PDF 8p)</b>
+      <div class="acts">
+        <a href="/EDIT_Official_Proposal_2026.pdf" download>다운로드 ↓</a>
+        <a href="/proposal.html" target="_blank" rel="noopener">웹 버전 ↗</a>
+        <button data-close>닫기 ✕</button>
+      </div>
+    </div>
+    <iframe id="pdfFrame" title="EDIT 공식 제안서 PDF 미리보기"></iframe>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--hair2);background:#070B13">
+      <span style="font-size:12px;color:var(--muted)">제안서를 검토하셨나요? 가입·협업 문의를 바로 남겨 주세요.</span>
+      <a class="btn gold" href="https://open.kakao.com/o/sRyVoMBg" target="_blank" rel="noopener noreferrer">가입·협업 문의 <i>↗</i></a>
+    </div>
   </div>
-  <div class="dlg-body">
-    <p id="dlgDesc"></p>
-    <p id="dlgExtra" style="color:var(--muted);font-size:14px"></p>
-    <p class="dlg-note" id="dlgNote"></p>
-  </div>
-</dialog>
+</div>
+<div id="toast" role="status"></div>
 
 <script>
-document.documentElement.classList.add('js');
-
-/* hero counter — days since founding day 11.10 */
 (function(){
-  var el = document.getElementById('count');
-  var start = Date.parse('2026-11-10T00:00:00+09:00');
-  function tick(){
-    var t = Date.now() - start;
-    if (t < 0) { t = 0; }
-    var d = Math.floor(t/86400000), h = Math.floor(t/3600000%24), m = Math.floor(t/60000%60);
-    el.textContent = 'SINCE 11 · 10 — ' + d + ' DAYS · ' + h + ' H · ' + m + ' M';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* intro */
+  var intro = document.getElementById('intro');
+  function endIntro(){ intro.classList.add('done'); }
+  if (reduce){ endIntro(); } else { setTimeout(endIntro, 1000); }
+
+  /* marquee */
+  var mq = document.getElementById('mq');
+  var mqItems = 'EDIT <b>✦</b> OFFICIAL WEBSITE <b>✦</b> EST. 11.10 <b>✦</b> 당신의 취향을 수정해드릴 편집자들의 모임 <b>✦</b> DIFFERENT TASTES, ONE EDIT <b>✦</b> ';
+  mq.innerHTML = new Array(4).join(mqItems);
+  if (reduce) mq.style.animation = 'none';
+
+  /* progress bar + header shrink */
+  var bar = document.getElementById('bar'), hd = document.getElementById('hd');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - innerHeight;
+    var p = max > 0 ? scrollY / max : 0;
+    bar.style.width = (p*100).toFixed(2) + '%';
+    if (scrollY > 40) hd.classList.add('small'); else hd.classList.remove('small');
   }
-  tick(); setInterval(tick, 1000);
-})();
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-/* reveal on scroll */
-(function(){
-  var els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in');}); return; }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
-  els.forEach(function(e){ io.observe(e); });
-})();
+  /* reveal */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
-/* card dialogs */
-(function(){
-  var DATA = {
-    value:[
-      {kick:'VALUE 01 / RESPECT', title:'개성 <i>존중</i>', desc:'서로 다른 취향과 색을 인정하는 팀 문화입니다.', extra:'EDIT은 각자의 개성을 지우지 않습니다. 서로 다른 취향과 색이 모이기에 하나의 콘텐츠가 더 다채로워집니다.', note:'BRAND IDENTITY — 브랜드 이미지: 다채로운 색상과 개성'},
-      {kick:'VALUE 02 / COLLABORATION', title:'협업 <i>창작</i>', desc:'기획·진행·소통·기술이 맞물리는 공동 제작입니다.', extra:'역할은 기능을 중심으로 유연하게 나뉘고, 각 기능은 프로젝트 단위로 협업합니다.', note:'BRAND IDENTITY — 분위기: 전문적이면서 자유로운 창작'},
-      {kick:'VALUE 03 / MODERN & REFINED', title:'현대적 <i>세련</i>', desc:'과장 없이 정돈된 브랜드 경험을 지향합니다.', extra:'화려함보다 일관된 태도와 완성도로 신뢰를 쌓습니다. 디자인은 현대적이고 세련된 스타일을 지향합니다.', note:'BRAND IDENTITY — 디자인: 현대적이고 세련된 스타일'},
-      {kick:'VALUE 04 / FREEDOM & RESPONSIBILITY', title:'자유와 <i>책임</i>', desc:'전문성을 바탕으로 자유롭게 시도합니다.', extra:'개인 방송과 다른 활동을 병행할 수 있으며, 일정과 조건은 서로 협의해 정합니다.', note:'BRAND IDENTITY — 지향점: 엔터테인먼트 기업'}
-    ],
-    archive:[
-      {kick:'01 / TALK · GUEST', title:'토크 · <i>초대석</i> 포맷', desc:'게스트를 초대해 자연스러운 대화와 미니 게임으로 풀어가는 토크 포맷입니다.', extra:'편안한 대화 중심의 진행으로 누구나 부담 없이 함께할 수 있습니다.', note:'CONTENT ARCHIVE — 01'},
-      {kick:'02 / COLLAB PROJECT', title:'합동 <i>프로젝트</i>', desc:'여러 창작자가 한 주제로 모여 만드는 공동 콘텐츠와 릴레이 이벤트입니다.', extra:'합동 콘텐츠와 교차 출연으로 서로의 노출을 넓힙니다.', note:'CONTENT ARCHIVE — 02'},
-      {kick:'03 / AUDIO · VIDEO', title:'오디오 · 영상 <i>시리즈</i>', desc:'라이브 방송을 넘어 다시 보고 들을 수 있는 시리즈형 콘텐츠입니다.', extra:'오디오와 영상을 아우르는 멀티 플랫폼 유통 구조를 지향합니다.', note:'CONTENT ARCHIVE — 03'},
-      {kick:'04 / ANNIVERSARY', title:'창립 <i>기념 콘텐츠</i>', desc:'11월 10일 창립 기념 ‘We are EDIT.’ 등 브랜드 기념 프로젝트입니다.', extra:'브랜드의 시작을 함께 나누는 기념 프로젝트입니다.', note:'CONTENT ARCHIVE — 04'}
-    ]
-  };
-  var dlg = document.getElementById('light');
-  var k = document.getElementById('dlgKick'), t = document.getElementById('dlgTitle'), d = document.getElementById('dlgDesc'), x = document.getElementById('dlgExtra'), n = document.getElementById('dlgNote');
-  document.querySelectorAll('.cardbtn').forEach(function(b){
-    b.addEventListener('click', function(){
-      var item = DATA[b.dataset.kind][+b.dataset.idx];
-      k.textContent = item.kick; t.innerHTML = item.title; d.textContent = item.desc; x.textContent = item.extra; n.textContent = item.note;
-      if (typeof dlg.showModal === 'function') { dlg.showModal(); }
+  /* kinetic subtitle: split into words */
+  var slg = document.getElementById('slg');
+  var txt = slg.textContent; slg.textContent = '';
+  txt.split(' ').forEach(function(w,i){ var s=document.createElement('span'); s.textContent=w+' '; s.style.animationDelay=(0.45+i*0.06)+'s'; slg.appendChild(s); });
+
+  /* spotlight + tilt */
+  if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('[data-tilt]').forEach(function(c){
+      c.addEventListener('pointermove', function(e){
+        var r = c.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+        var rx = ((y / r.height) - .5) * -5, ry = ((x / r.width) - .5) * 5;
+        c.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
+      });
+      c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
     });
-  });
-  document.getElementById('dlgClose').addEventListener('click', function(){ dlg.close(); });
-  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
-})();
-
-/* role selector */
-(function(){
-  var ROLES = [
-    {no:'01', en:'BROADCAST', title:'방송 진행 DJ·BJ', lead:'라이브·토크·초대석을 진행합니다.', desc:'자연스럽고 편안한 대화 중심의 진행을 지향합니다.', list:['라이브 방송 진행','토크 · 초대석 포맷 운영','합동 프로젝트 교차 출연']},
-    {no:'02', en:'PLAN', title:'콘텐츠 기획', lead:'포맷·시리즈 기획과 구성', desc:'포맷과 시리즈를 기획하고 콘텐츠의 구성을 맡습니다. 여러 기능과 맞물려 프로젝트 단위로 협업합니다.', list:['정규 시리즈 · 포맷 기획','합동 프로젝트 설계','콘텐츠 구성과 편성']},
-    {no:'03', en:'CARE', title:'소통 · 커뮤니티', lead:'청취자·팬 소통과 운영', desc:'청취자·팬과의 소통과 커뮤니티 운영을 맡습니다. 방송 밖에서도 이어지는 관계를 만듭니다.', list:['청취자 · 팬 소통','커뮤니티 운영','행사 · 이벤트 운영']},
-    {no:'04', en:'CRAFT', title:'기술지원', lead:'믹싱·일러스트·영상 편집', desc:'믹싱·일러스트·영상 편집 등 기술지원 파트로 참여합니다. 지원 범위는 협의로 정합니다.', list:['오디오 믹싱','일러스트 · 디자인','영상 편집']}
-  ];
-  var no = document.getElementById('rpNo'), en = document.getElementById('rpEn'), ti = document.getElementById('rpTitle'),
-      le = document.getElementById('rpLead'), de = document.getElementById('rpDesc'), li = document.getElementById('rpList');
-  var rf = document.querySelector('.roleframe');
-  var btns = document.querySelectorAll('.choices button');
-  function render(i){
-    var r = ROLES[i];
-    no.textContent = r.no; en.textContent = r.en; ti.textContent = r.title; le.textContent = r.lead; de.textContent = r.desc;
-    li.innerHTML = '';
-    r.list.forEach(function(s){ var el = document.createElement('li'); el.textContent = s; li.appendChild(el); });
-    btns.forEach(function(b,j){ b.classList.toggle('active', j === i); });
-    rf.classList.remove('rp-anim'); void rf.offsetWidth; rf.classList.add('rp-anim');
   }
-  btns.forEach(function(b){ b.addEventListener('click', function(){ render(+b.dataset.role); }); });
+
+  /* custom cursor */
+  var cur = document.querySelector('.cur'), cur2 = document.querySelector('.cur2');
+  if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.body.classList.add('cursor-on');
+    var cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
+    addEventListener('pointermove', function(e){ tx=e.clientX; ty=e.clientY; cur.style.transform='translate('+tx+'px,'+ty+'px)'; });
+    (function loop(){ cx += (tx-cx)*.18; cy += (ty-cy)*.18; cur2.style.transform='translate('+cx+'px,'+cy+'px)'; requestAnimationFrame(loop); })();
+    document.querySelectorAll('a,button,summary').forEach(function(el){
+      el.addEventListener('pointerenter', function(){ cur2.classList.add('hot'); });
+      el.addEventListener('pointerleave', function(){ cur2.classList.remove('hot'); });
+    });
+  }
+
+  /* values expand */
+  document.querySelectorAll('[data-val]').forEach(function(v){
+    v.addEventListener('click', function(){ v.classList.toggle('open'); });
+  });
+
+  /* role tabs */
+  var tabs = document.querySelectorAll('.tab'), panels = document.querySelectorAll('.panel');
+  tabs.forEach(function(t){ t.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.classList.remove('on'); }); panels.forEach(function(p){ p.classList.remove('on'); });
+    t.classList.add('on'); document.querySelector('.panel[data-panel="'+t.dataset.role+'"]').classList.add('on');
+  }); });
+
+  /* story sticky chapters */
+  var story = document.getElementById('story'), slides = document.querySelectorAll('#stage .slide'), stepBtns = document.querySelectorAll('#steps button');
+  var curStep = 0;
+  function setStep(i){
+    if (i === curStep) return; curStep = i;
+    slides.forEach(function(s){ s.classList.toggle('on', +s.dataset.i === i); });
+    stepBtns.forEach(function(b){ b.classList.toggle('on', +b.dataset.go === i); });
+  }
+  function storyScroll(){
+    if (!story) return;
+    var r = story.getBoundingClientRect();
+    var total = r.height - innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / (total || 1)));
+    var i = p < .34 ? 0 : (p < .67 ? 1 : 2);
+    setStep(i);
+    if (!reduce){ var ly = document.querySelector('.story .layers'); if (ly) ly.style.transform = 'translateY(' + (p * -40) + 'px)'; }
+  }
+  addEventListener('scroll', storyScroll, {passive:true}); storyScroll();
+  stepBtns.forEach(function(b){ b.addEventListener('click', function(){ setStep(+b.dataset.go); }); });
+
+  /* pipeline */
+  var pipeData = [
+    {t:'기획 — 공동 제작의 출발점', p:'관심 분야와 취향을 확인하고, 토크·초대석·합동 프로젝트 등 콘텐츠 포맷을 함께 설계합니다. 기획 부담을 나누는 것이 EDIT의 출발점입니다.', m:'키워드: 포맷 설계 · 공동 제작 · 역할 협의'},
+    {t:'편집 — 완성도를 높이는 기술지원', p:'믹싱·일러스트·영상 편집 등 기술지원 파트와 프로젝트 단위로 협업합니다. 지원 범위는 협의로 정하며, 혼자 감당하던 제작을 함께 나눕니다.', m:'키워드: 믹싱 · 일러스트 · 영상 편집'},
+    {t:'브랜딩 — 채널의 방향과 개성 정리', p:'채널 방향성과 콘텐츠 구성을 점검하고, 현대적이고 세련된 스타일로 EDIT와 개인 브랜드의 톤을 정리합니다. 개인의 개성은 그대로 존중합니다.', m:'키워드: 채널 방향성 · 일관된 톤 · 개성 존중'},
+    {t:'수익화 확장 — 단계별 협의', p:'콘텐츠 광고·스폰서십·굿즈·합동 이벤트·브랜드 협업을 콘텐츠가 쌓이는 순서에 맞춰 단계별로 협의합니다. 수익 배분·권리 기준은 사전 합의로 정합니다.', m:'키워드: 광고 · 협업 · 이벤트 · 굿즈 (수치 추정치 미기재)'}
+  ];
+  var nodes = document.querySelectorAll('.node'), segs = [0,1,2].map(function(i){ return document.getElementById('s'+i); });
+  nodes.forEach(function(n){ n.addEventListener('click', function(){
+    var i = +n.dataset.node;
+    nodes.forEach(function(x){ x.classList.toggle('on', x === n); });
+    segs.forEach(function(s, k){ s.classList.toggle('lit', k < i); });
+    document.getElementById('pipeK').textContent = '0' + (i+1);
+    document.getElementById('pipeT').textContent = pipeData[i].t;
+    document.getElementById('pipeP').textContent = pipeData[i].p;
+    document.getElementById('pipeM').textContent = pipeData[i].m;
+  }); });
+
+  /* PDF drawer */
+  var drawer = document.getElementById('drawer'), frame = document.getElementById('pdfFrame'), loaded = false;
+  function openPdf(){ if (!loaded){ frame.src = '/EDIT_Official_Proposal_2026.pdf#view=FitH'; loaded = true; } drawer.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closePdf(){ drawer.classList.remove('open'); document.body.style.overflow=''; }
+  document.querySelectorAll('[data-open-pdf]').forEach(function(b){ b.addEventListener('click', openPdf); });
+  document.getElementById('navPdf').addEventListener('click', openPdf);
+  drawer.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', closePdf); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') closePdf(); });
+
+  /* copy brief */
+  var toast = document.getElementById('toast'), tt;
+  function showToast(m){ toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('on'); }, 2200); }
+  document.getElementById('copyBrief').addEventListener('click', function(){
+    var brief = [
+      'EDIT — 당신의 취향을 수정해드릴 편집자들의 모임',
+      '독립 크리에이터·엔터테인먼트 조직 · EST. 11.10 · 창립자 극야',
+      '',
+      '1. 공동 제작: 기획·구성의 부담을 나누고 완성도를 높입니다.',
+      '2. 수익 증대 컨설팅: 채널 방향성·콘텐츠 구성·수익화 전략을 함께 점검합니다.',
+      '3. 상호 성장: 합동 콘텐츠와 교차 출연으로 노출을 넓힙니다.',
+      '4. 자율성 존중: 개인 방송과 개성은 그대로, 가능한 만큼 유연하게 참여합니다.',
+      '',
+      '모집 분야: 방송 진행 DJ·BJ / 콘텐츠 기획 / 소통·커뮤니티 / 기술지원',
+      '공식 제안서(PDF 8p): https://edit-official.vercel.app/EDIT_Official_Proposal_2026.pdf',
+      '웹 버전: https://edit-official.vercel.app/proposal.html'
+    ].join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(brief).then(function(){ showToast('브리프를 복사했습니다 ⧉'); }, function(){ showToast('복사가 차단되었습니다 — 제안서 PDF를 열어 주세요'); });
+    } else { showToast('이 브라우저에서는 복사가 제한됩니다 — 제안서 PDF를 열어 주세요'); }
+  });
+
+  /* ===== Canvas hero field ===== */
+  var cv = document.getElementById('field'), ctx = cv.getContext('2d');
+  var W=0, H=0, DPR=Math.min(2, devicePixelRatio||1), pts=[], mouse={x:-9999,y:-9999,on:false}, tilt={x:0,y:0}, sy=0, raf=null, visible=true;
+  function resize(){
+    var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR); ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n = Math.max(46, Math.min(130, Math.round(W*H/16000)));
+    pts = []; for (var i=0;i<n;i++){ pts.push({x:Math.random()*W, y:Math.random()*H, z:0.3+Math.random()*0.7, vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22, r:0.6+Math.random()*1.8, gold:Math.random()<.55}); }
+  }
+  var hero = document.getElementById('hero');
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var g = ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,'rgba(13,22,41,0)'); g.addColorStop(1,'rgba(212,175,55,.05)');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    for (var i=0;i<pts.length;i++){
+      var p = pts[i];
+      p.x += p.vx * p.z * (reduce ? 0 : 1); p.y += p.vy * p.z * (reduce ? 0 : 1);
+      /* pointer interaction */
+      var ox = (tilt.x * 18 * p.z), oy = (tilt.y * 12 * p.z);
+      var px = p.x + ox, py = p.y + oy - sy * 0.12 * p.z;
+      if (mouse.on){
+        var dx = px - mouse.x, dy = py - mouse.y, d2 = dx*dx + dy*dy, R = 190*190;
+        if (d2 < R && d2 > 0.01){ var d = Math.sqrt(d2), f = (1 - d/190) * 2.2; px += dx/d * f * 18; py += dy/d * f * 18; }
+      }
+      if (p.x < -40) p.x = W+40; if (p.x > W+40) p.x = -40; if (p.y < -40) p.y = H+40; if (p.y > H+40) p.y = -40;
+      p.sx = px; p.sy = py;
+      /* links */
+      for (var j=i+1;j<pts.length;j++){
+        var q = pts[j], ddx = px - (q.x + ox), ddy = py - (q.y + oy - sy*0.12*q.z), dd = Math.sqrt(ddx*ddx + ddy*ddy);
+        if (dd < 128){ ctx.strokeStyle = 'rgba(212,175,55,' + ((1 - dd/128) * 0.16 * Math.min(p.z,q.z)).toFixed(3) + ')'; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(q.x+ox, q.y+oy - sy*0.12*q.z); ctx.stroke(); }
+      }
+    }
+    for (var k=0;k<pts.length;k++){
+      var pt = pts[k];
+      ctx.beginPath(); ctx.arc(pt.sx, pt.sy, pt.r * pt.z, 0, 6.2832);
+      ctx.fillStyle = pt.gold ? 'rgba(240,213,122,' + (0.35 + 0.5*pt.z).toFixed(2) + ')' : 'rgba(120,150,210,' + (0.25 + 0.35*pt.z).toFixed(2) + ')';
+      ctx.shadowColor = pt.gold ? 'rgba(240,213,122,.9)' : 'rgba(100,140,220,.7)'; ctx.shadowBlur = pt.gold ? 10 : 6;
+      ctx.fill(); ctx.shadowBlur = 0;
+    }
+  }
+  function loop(){ if (visible) draw(); raf = requestAnimationFrame(loop); }
+  function start(){ resize(); if (!raf){ if (reduce) { draw(); } else loop(); } }
+  start();
+  addEventListener('resize', function(){ resize(); if (reduce) draw(); });
+  hero.addEventListener('pointermove', function(e){ var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true; tilt.x = (mouse.x/W - .5); tilt.y = (mouse.y/H - .5); });
+  hero.addEventListener('pointerleave', function(){ mouse.on = false; tilt.x = 0; tilt.y = 0; });
+  addEventListener('deviceorientation', function(e){ if (e.gamma == null) return; tilt.x = Math.max(-1, Math.min(1, e.gamma/35)); tilt.y = Math.max(-1, Math.min(1, (e.beta-45)/35)); }, true);
+  addEventListener('scroll', function(){ sy = scrollY; }, {passive:true});
+  /* pipeline closing CTA already in join; add query link count to brief not needed */
+  var hio = new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }, {threshold:0}); hio.observe(hero);
 })();
 </script>
 </body>
