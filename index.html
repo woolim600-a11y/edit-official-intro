@@ -197,17 +197,18 @@ h2 i{font-style:italic;color:var(--gold-l);font-weight:400}
 .panel .side-note{align-self:end;font-size:13px;color:var(--muted);border-top:1px solid var(--hair);padding-top:16px}
 /* ---------- pipeline ---------- */
 .pipe{margin-top:44px;border:1px solid var(--hair);border-radius:18px;background:linear-gradient(160deg,rgba(13,22,41,.75),rgba(5,7,12,.85));padding:clamp(18px,3vw,40px);position:relative;overflow:hidden}
-.pipe .flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:stretch}
-.pipe .flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.pipe .flow svg path{fill:none;stroke:rgba(212,175,55,.22);stroke-width:1.4}
-.pipe .flow svg path.lit{stroke:var(--gold-l);stroke-width:2;filter:drop-shadow(0 0 6px rgba(240,213,122,.8));stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+.pipe .flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:stretch}
+.pipe .flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.pipe .flow svg path{fill:none;stroke:rgba(212,175,55,.36);stroke-width:1.4;stroke-dasharray:4 4;stroke-linecap:round}
+.pipe .flow svg path.lit{stroke:var(--gold-l);stroke-width:2;filter:drop-shadow(0 0 6px rgba(240,213,122,.8));stroke-dasharray:4 4;animation:dash 1.2s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-16}}
-.node{position:relative;z-index:1;text-align:left;border:1px solid var(--hair2);background:rgba(8,11,20,.78);border-radius:14px;padding:22px 20px;min-height:150px;transition:.3s;display:flex;flex-direction:column;gap:8px}
+/* 카드 배경은 불투명 — 연결 점선(SVG)은 카드 뒤 레이어에서 카드 사이 간격에만 보이도록 한다 */
+.node{position:relative;z-index:1;text-align:left;border:1px solid var(--hair2);background:linear-gradient(160deg,#0D1526,#070B13);border-radius:14px;padding:22px 20px;min-height:150px;transition:.3s;display:flex;flex-direction:column;gap:8px}
 .node .n{font:italic 400 14px/1 var(--ff-d);color:var(--gold);letter-spacing:.2em}
 .node b{font-family:var(--ff-d);font-weight:600;font-size:clamp(18px,1.9vw,26px);color:var(--ink)}
 .node small{font-size:12px;color:var(--muted);line-height:1.5}
 .node:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.45)}
-.node.on{border-color:var(--gold-l);background:linear-gradient(160deg,rgba(212,175,55,.18),rgba(13,22,41,.9));box-shadow:0 0 0 1px rgba(240,213,122,.35),0 24px 50px rgba(212,175,55,.14)}
+.node.on{border-color:var(--gold-l);background:linear-gradient(160deg,#2A2514,#0C1526);box-shadow:0 0 0 1px rgba(240,213,122,.35),0 24px 50px rgba(212,175,55,.14)}
 .pipe .out{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;border-top:1px solid var(--hair);padding-top:18px}
 .pipe .out .k{font:italic 400 44px/1 var(--ff-d);color:var(--gold-l)}
 .pipe .out h4{margin:0 0 4px;font-size:22px}
@@ -301,7 +302,7 @@ footer h2{font-size:clamp(42px,7vw,110px);max-width:14ch}
   .infobar div:nth-child(2){border-right:0}
   .infobar div:nth-child(1),.infobar div:nth-child(2){border-bottom:1px solid var(--hair)}
   .two{grid-template-columns:1fr}
-  .pipe .flow{grid-template-columns:repeat(2,1fr)}
+  .pipe .flow{grid-template-columns:repeat(2,1fr);gap:12px}
   .pipe .flow svg{display:none}
   nav{display:none}
 }
@@ -493,10 +494,10 @@ footer h2{font-size:clamp(42px,7vw,110px);max-width:14ch}
   <p class="lead reveal d1">방송과 콘텐츠는 하나의 파이프라인처럼 움직입니다. 단계를 눌러 EDIT의 작업 흐름을 살펴보세요.</p>
   <div class="pipe reveal" id="pipe">
     <div class="flow">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path id="s0" d="M12.5,50 L37.5,50" vector-effect="non-scaling-stroke"/>
-        <path id="s1" d="M37.5,50 L62.5,50" vector-effect="non-scaling-stroke"/>
-        <path id="s2" d="M62.5,50 L87.5,50" vector-effect="non-scaling-stroke"/>
+      <svg aria-hidden="true">
+        <path id="s0" vector-effect="non-scaling-stroke"/>
+        <path id="s1" vector-effect="non-scaling-stroke"/>
+        <path id="s2" vector-effect="non-scaling-stroke"/>
       </svg>
       <button class="node on" data-node="0"><span class="n">01 / PLAN</span><b>기획</b><small>포맷과 공동 제작 구조 설계</small></button>
       <button class="node" data-node="1"><span class="n">02 / EDIT</span><b>편집</b><small>믹싱 · 일러스트 · 영상 편집</small></button>
@@ -781,6 +782,27 @@ footer h2{font-size:clamp(42px,7vw,110px);max-width:14ch}
     {t:'수익화 확장 — 단계별 협의', p:'콘텐츠 광고·스폰서십·굿즈·합동 이벤트·브랜드 협업을 콘텐츠가 쌓이는 순서에 맞춰 단계별로 협의합니다. 수익 배분·권리 기준은 사전 합의로 정합니다.', m:'키워드: 광고 · 협업 · 이벤트 · 굿즈 (수치 추정치 미기재)'}
   ];
   var nodes = document.querySelectorAll('.node'), segs = [0,1,2].map(function(i){ return document.getElementById('s'+i); });
+  /* 파이프라인 연결 점선: 카드 중심~중심이 아니라 카드 사이 간격(gap)에만 그리도록 실측 좌표로 배치 */
+  var pipeFlow = document.querySelector('.pipe .flow');
+  function layoutPipe(){
+    if (!pipeFlow) return;
+    var svg = pipeFlow.querySelector('svg'); if (!svg) return;
+    var fr = pipeFlow.getBoundingClientRect(), w = pipeFlow.clientWidth, h = pipeFlow.clientHeight;
+    if (!w || !h) return;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    for (var k = 0; k < 3; k++){
+      var a = nodes[k].getBoundingClientRect(), b = nodes[k+1].getBoundingClientRect(), seg = segs[k];
+      if (Math.abs(a.top - b.top) > 4){ seg.removeAttribute('d'); continue; }
+      var y = (a.top + a.height/2 - fr.top);
+      var x1 = a.right - fr.left + 2, x2 = b.left - fr.left - 2;
+      if (x2 - x1 < 2){ seg.removeAttribute('d'); continue; }
+      seg.setAttribute('d', 'M' + x1.toFixed(1) + ',' + y.toFixed(1) + ' L' + x2.toFixed(1) + ',' + y.toFixed(1));
+    }
+  }
+  layoutPipe();
+  addEventListener('resize', layoutPipe);
+  addEventListener('load', layoutPipe);
+  if (window.ResizeObserver && pipeFlow) new ResizeObserver(layoutPipe).observe(pipeFlow);
   nodes.forEach(function(n){ n.addEventListener('click', function(){
     var i = +n.dataset.node;
     nodes.forEach(function(x){ x.classList.toggle('on', x === n); });
