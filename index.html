@@ -712,7 +712,7 @@ footer h2{font-size:clamp(42px,7vw,110px);max-width:14ch}
   /* kinetic subtitle: split into words */
   var slg = document.getElementById('slg');
   var txt = slg.textContent; slg.textContent = '';
-  txt.split(' ').forEach(function(w,i){ var s=document.createElement('span'); s.textContent=w+' '; s.style.animationDelay=(0.45+i*0.06)+'s'; slg.appendChild(s); });
+  txt.split(' ').forEach(function(w,i){ var s=document.createElement('span'); s.textContent=w; s.style.marginRight='.3em'; s.style.animationDelay=(0.45+i*0.06)+'s'; slg.appendChild(s); });
 
   /* spotlight + tilt */
   if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
